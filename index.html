@@ -78,80 +78,61 @@ input:disabled{background:#f2f3f7;color:var(--muted)}
 </main>
 
 <script>
-/* ------------------------------------------------------------------
- * SET THIS: the web app URL from Apps Script (Deploy > Web app).
- * Use the link WITHOUT ?page=admin.
- * ---------------------------------------------------------------- */
-var API_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
-var CACHE_HOURS = 6;
+/* The member page reads only the files saved by GitHub Actions (families/Zone.json).
+   It never contacts Apps Script. The files are refreshed every 3 hours. */
+var CACHE_HOURS = 3;
 var MAX_RESULTS = 20;
-var ZONE_KEY = 'sangam_names_';
-var state = { zone: '', entries: [], loadedAt: 0 };
+var KEY = 'sangam_fam_';
+var state = { zone: '', entries: [], byId: {}, generated: '' };
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function $(id){ return document.getElementById(id); }
 function setStatus(text, isErr){ var s=$('status'); s.textContent=text||''; s.className='status'+(isErr?' err':''); }
 
-/* JSON over a script tag (JSONP). Google's web app cannot be called with ordinary requests from another site. */
-var jsonpCounter = 0;
-function jsonp(params){
-  if (window.__jsonp) return window.__jsonp(params);
-  return new Promise(function(resolve, reject){
-    if (!API_URL || API_URL.indexOf('PASTE_') === 0) { reject(new Error('The page is not connected yet.')); return; }
-    var name = 'sangamCb' + (++jsonpCounter) + '_' + Date.now();
-    var script = document.createElement('script');
-    var timer = setTimeout(function(){ cleanup(); reject(new Error('The server took too long. Please try again.')); }, 20000);
-    function cleanup(){ clearTimeout(timer); delete window[name]; if (script.parentNode) script.parentNode.removeChild(script); }
-    window[name] = function(reply){
-      cleanup();
-      if (reply && reply.ok) resolve(reply.data); else reject(new Error((reply && reply.error) || 'Something went wrong.'));
-    };
-    script.onerror = function(){ cleanup(); reject(new Error('Could not reach the server. Check your connection and try again.')); };
-    var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(params[k]); });
-    qs.push('callback='+encodeURIComponent(name));
-    script.src = API_URL + '?' + qs.join('&');
-    document.body.appendChild(script);
+/* The family file for one zone. Kept in this browser for 3 hours. */
+function loadFamilies(zone){
+  var key = KEY + zone, cached = null;
+  try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch(e) { cached = null; }
+  if (cached && (Date.now() - cached.t) < CACHE_HOURS * 3600 * 1000) return Promise.resolve(cached.data);
+  var req;
+  try { req = fetch('families/' + encodeURIComponent(zone) + '.json', { cache: 'no-cache' }); }
+  catch(e) { return Promise.reject(new Error('This browser cannot load the family list.')); }
+  return req.then(function(r){
+    if (!r.ok) throw new Error('The list is not ready yet. Please try again later.');
+    return r.json();
+  }).then(function(data){
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), data: data })); } catch(e) {}
+    return data;
   });
 }
 
-/* Names for one zone. Order: this browser's copy (6 hours), then the file saved in this repository
-   (refreshed every 6 hours by GitHub Actions), then the live server as a fallback. */
-function loadNames(zone){
-  var key = ZONE_KEY + zone;
-  var cached = null;
-  try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch(e) { cached = null; }
-  if (cached && (Date.now() - cached.t) < CACHE_HOURS * 3600 * 1000) {
-    return Promise.resolve({ data: cached.data, fresh: false });
-  }
-  function keep(data){
-    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), data: data })); } catch(e) {}
-    return { data: data, fresh: true };
-  }
-  function fromServer(){
-    return jsonp({ api: 'index', zone: zone }).then(keep);
-  }
-  var req;
-  try { req = fetch('names/' + encodeURIComponent(zone) + '.json', { cache: 'no-cache' }); }
-  catch(e) { return fromServer(); }
-  return req.then(function(r){
-    if (!r.ok) throw new Error('not saved yet');
-    return r.json();
-  }).then(keep).catch(fromServer);
+/* Searchable names, built from the families file. Only active people are searchable. */
+function buildIndex(data){
+  var entries = [], byId = {};
+  (data.families || []).forEach(function(f){
+    byId[f.f] = f;
+    if (f.head && f.head.status === 'Active') entries.push({ n: f.head.name, f: f.f, r: 'Head', hn: f.head.name });
+    (f.members || []).forEach(function(m){
+      if (m.status === 'Active') entries.push({ n: m.name, f: f.f, r: m.label, hn: f.head.name });
+    });
+  });
+  entries.sort(function(a, b){ return a.n.localeCompare(b.n); });
+  return { entries: entries, byId: byId };
 }
 
 $('zone').addEventListener('change', function(){
   var zone = this.value;
-  state = { zone: zone, entries: [], loadedAt: 0 };
+  state = { zone: zone, entries: [], byId: {}, generated: '' };
   $('results').innerHTML = ''; $('family').innerHTML = '';
   $('name').value = ''; $('name').disabled = true;
   if (!zone) { $('hint').textContent = 'Choose your zone first.'; setStatus(''); return; }
   setStatus('Loading names...');
-  loadNames(zone).then(function(r){
-    state.entries = (r.data.entries || []).slice().sort(function(a,b){ return a.n.localeCompare(b.n); });
-    state.loadedAt = r.data.generated || '';
+  loadFamilies(zone).then(function(data){
+    var idx = buildIndex(data);
+    state.entries = idx.entries; state.byId = idx.byId; state.generated = data.generated || '';
     $('name').disabled = false; $('name').focus();
     $('hint').textContent = 'Type at least 2 letters of your name, then tap your name.';
-    setStatus(state.entries.length ? 'Names updated: ' + state.loadedAt : 'No names found for this zone yet.');
+    setStatus(state.entries.length ? 'Updated: ' + state.generated : 'No names found for this zone yet.');
   }).catch(function(e){ setStatus(e.message, true); });
 });
 
@@ -174,13 +155,11 @@ $('name').addEventListener('input', function(){
 });
 
 function openFamily(entry){
-  setStatus('Loading your family...');
-  $('family').innerHTML = '';
-  jsonp({ api: 'family', id: entry.f }).then(function(f){
-    setStatus('');
-    renderFamily(f, entry);
-    $('family').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }).catch(function(e){ setStatus(e.message, true); });
+  var f = state.byId[entry.f];
+  if (!f) { setStatus('That family is not in the list yet. Please try again later.', true); return; }
+  setStatus('');
+  renderFamily(f, entry);
+  $('family').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function renderFamily(f, tapped){
@@ -191,14 +170,15 @@ function renderFamily(f, tapped){
     var on = m.status === 'Active';
     return '<div class="row' + (me?' me':'') + (on?'':' off') + '"><div class="av">' + esc((m.name||'?').charAt(0).toUpperCase()) + '</div>'
       + '<div class="info"><div class="n">' + esc(m.name) + (me?' <span class="chip me">You</span>':'') + '</div>'
-      + '<div class="s">' + esc(m.label) + ' &middot; ' + esc(m.marital_status) + '</div></div>'
+      + '<div class="s">' + esc(m.label) + ' &middot; ' + esc(m.marital_status) + (m.last4 ? ' &middot; Aadhaar XXXX XXXX ' + esc(m.last4) : '') + '</div></div>'
       + '<span class="chip ' + (on?'ok':'off') + '">' + (on?'Active':'Inactive') + '</span></div>';
   }).join('') || '<p class="hint">No other members listed.</p>';
   var headMe = h.name === tapped.n && tapped.r === 'Head';
   $('family').innerHTML = '<article class="card idcard">'
     + '<div class="eyebrow">Membership ID</div>'
     + '<div class="bigid">' + esc(h.member_id || 'No ID') + '</div>'
-    + '<div><span class="zone">' + esc(f.zone) + '</span> <span class="chip ' + (headActive?'ok':'off') + '">' + (headActive?'Active':'Inactive') + '</span></div>'
+    + (h.last4 ? '<div class="hint" style="margin-top:0">Aadhaar XXXX XXXX ' + esc(h.last4) + '</div>' : '')
+    + '<div><span class="zone">' + esc(state.zone) + '</span> <span class="chip ' + (headActive?'ok':'off') + '">' + (headActive?'Active':'Inactive') + '</span></div>'
     + '<div class="addr">' + esc(f.address) + '</div>'
     + (headActive ? '' : '<p class="hint" style="color:#b3261e">This membership is inactive. Please contact the sangam office.</p>')
     + '<div class="grp">Head</div>'
