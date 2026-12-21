@@ -1,924 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<title>Sangam member page</title>
 <style>
-:root{--ink:#1c2541;--ink-2:#3a4468;--muted:#5d6785;--paper:#f3f5f9;--card:#fff;--line:#d8deea;--kumkum:#a8212b;--kumkum-d:#861a22;--turmeric:#f0b429;--ok:#1e7a4c;--bad:#b3261e;--radius:10px}
+:root{--ink:#1c2541;--muted:#6b7491;--bg:#f6f7fb;--red:#a8212b;--red-d:#861a22;--gold:#f0b429;--line:#e6e9f2;--ok:#1e7a4c;--bad:#b3261e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Mukta Malar',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
-.strip{height:10px;background:repeating-linear-gradient(90deg,var(--turmeric) 0 16px,var(--kumkum) 16px 22px,var(--ink) 22px 24px,var(--kumkum) 24px 30px)}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line)}
-header.top.solo{justify-content:center;text-align:center}
-.brand-name{font-weight:700;font-size:1.2rem;line-height:1.25}
-.brand-sub{color:var(--muted);font-size:.85rem;letter-spacing:.04em;text-transform:uppercase}
-.top-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-main{max-width:900px;margin:0 auto;padding:18px}
-main.narrow{max-width:520px}
-h1{font-size:1.5rem;margin:0 0 6px}
-h2{font-size:1.15rem;margin:14px 0 8px}
-.muted{color:var(--muted)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
-label{display:block;font-weight:600;margin:12px 0 4px;font-size:.92rem}
-input,select,textarea{width:100%;font:inherit;color:inherit;padding:11px 12px;border:1px solid #b9c1d3;border-radius:8px;background:#fff;min-height:46px}
-textarea{min-height:76px;resize:vertical}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--turmeric);outline-offset:1px;border-color:var(--ink)}
-.aadin{font-family:'IBM Plex Mono',monospace;font-size:1.15rem;letter-spacing:.06em}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.row2{grid-template-columns:1fr}}
-.btn{font:inherit;font-weight:600;min-height:44px;padding:9px 16px;border-radius:8px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
-.btn:hover{background:#eef1f8}
-.btn.primary{background:var(--kumkum);border-color:var(--kumkum);color:#fff}
-.btn.primary:hover{background:var(--kumkum-d)}
-.btn.block{width:100%;margin-top:14px}
-.btn.ghost{border-color:var(--line)}
-.btn.sm{min-height:36px;padding:4px 10px;font-size:.88rem}
-.btn.danger{border-color:var(--bad);color:var(--bad)}
-.btn[disabled]{opacity:.55;cursor:wait}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.msg{min-height:22px;margin:10px 0 0;font-weight:600}
-.msg.err{color:var(--bad)} .msg.ok{color:var(--ok)}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line)}
-nav.tabs button{white-space:nowrap;border:0;background:transparent;font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--ink-2);cursor:pointer;min-height:40px}
-nav.tabs button.on{background:var(--ink);color:#fff}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
-.tile .n{font:600 2rem/1.1 'IBM Plex Mono',monospace}
-.tile .l{color:var(--muted);font-size:.9rem}
-/* group / ID card */
-.gcard{background:var(--card);border:1px solid var(--ink);border-radius:var(--radius);overflow:hidden;margin:14px 0}
-.ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 6px;flex-wrap:wrap}
-.eyebrow{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.bigid{font:600 clamp(1.7rem,7vw,2.5rem)/1.15 'IBM Plex Mono',monospace;color:var(--kumkum);overflow-wrap:anywhere}
-.gid{font:600 1rem 'IBM Plex Mono',monospace;color:var(--ink-2)}
-.fzone{font-weight:700;background:var(--turmeric);padding:3px 12px;border-radius:999px;color:var(--ink);white-space:nowrap}
-.gaddr{padding:4px 18px 12px;color:var(--ink-2);border-bottom:1px dashed #9aa4bd}
-.mrow{display:flex;gap:12px;align-items:flex-start;padding:12px 18px;border-bottom:1px solid var(--line)}
-.mrow:last-child{border-bottom:0}
-.mrow.off{opacity:.6}
-.mrow.me{background:#fff7e0}
-.mid{font:600 .92rem/1.5 'IBM Plex Mono',monospace;min-width:128px}
-.mmain{flex:1;min-width:0}
-.mname{font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
-.mmeta{color:var(--muted);font-size:.9rem}
-.maad{font:500 .9rem 'IBM Plex Mono',monospace;color:var(--ink-2);margin-top:2px}
-.mact{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
-@media (max-width:560px){.mrow{flex-direction:column;gap:2px}}
-.chip{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;vertical-align:middle;letter-spacing:.03em;margin-left:4px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+header{padding:26px 18px 22px;text-align:center;color:#fff;background:linear-gradient(135deg,#1c2541 0%,#2d3b6b 55%,var(--red-d) 130%);position:relative;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(240,180,41,.16) 0 14px,transparent 14px 28px)}
+header h1{position:relative;margin:0;font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase}
+header p{position:relative;margin:6px 0 0;color:#f6d77a;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+.band{height:8px;background:repeating-linear-gradient(90deg,var(--gold) 0 16px,var(--red) 16px 22px,var(--ink) 22px 24px,var(--red) 24px 30px)}
+main{max-width:620px;margin:0 auto;padding:14px 16px 48px}
+.card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);margin-bottom:18px;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--gold),var(--red))}
+label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
+select,input{width:100%;font:inherit;padding:12px 14px;border:1px solid #cfd5e4;border-radius:12px;min-height:52px;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:3px solid var(--gold);outline-offset:1px}
+input:disabled{background:#f2f3f7;color:var(--muted)}
+.field+.field{margin-top:14px}
+.hint{color:var(--muted);font-size:.86rem;margin:8px 0 0}
+.status{min-height:22px;margin-top:10px;font-weight:600;text-align:center}
+.status.err{color:var(--bad)}
+.result{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;cursor:pointer}
+.result:hover{border-color:var(--ink)}
+.result .nm{font-weight:700;font-size:1.02rem}
+.result .sub{color:var(--muted);font-size:.86rem}
+.chip{display:inline-block;font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
 .chip.head{background:var(--ink);color:#fff}
-.chip.me{background:var(--turmeric);color:var(--ink)}
-.chip.off{background:#e9d3d3;color:var(--bad)}
-.chip.on{background:#d7eee1;color:var(--ok)}
-.chip.mar{background:#e8ecf7;color:var(--ink-2)}
-.reason{color:var(--bad);font-size:.88rem;margin-top:2px}
-.sec{padding:10px 18px 0;color:var(--muted);font-size:.8rem;letter-spacing:.07em;text-transform:uppercase}
-.frow{display:block;width:100%;text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px;cursor:pointer;color:inherit}
-.frow:hover{border-color:var(--ink)}
-.frow .a{font:600 .9rem 'IBM Plex Mono',monospace;color:var(--kumkum)}
-.frow .b{font-weight:700}
-.frow .c{color:var(--muted);font-size:.9rem}
-.pick{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;cursor:pointer;color:inherit}
-.pick:hover,.pick.on{border-color:var(--kumkum);background:#fff7e0}
-.msel{min-height:36px;padding:4px 8px;width:auto;font-size:.88rem}
-fieldset.pblock{border:1px solid var(--line);border-radius:var(--radius);padding:4px 14px 14px;margin:14px 0;background:#fafbfd}
-fieldset.pblock legend{font-weight:700;padding:0 8px}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
-.tablewrap{overflow-x:auto}
-#modal{position:fixed;inset:0;background:rgba(28,37,65,.55);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;z-index:20}
-#modal[hidden]{display:none}
-#modal .box{background:#fff;border-radius:var(--radius);width:100%;max-width:520px;padding:18px;margin:auto 0}
-.foot{color:var(--muted);font-size:.85rem;text-align:center;margin:22px 0 8px}
-@media print{
-  .noprint,header.top,nav.tabs,#modal,.strip.page{display:none!important}
-  body{background:#fff} main{padding:0;max-width:none}
-  .gcard{break-inside:avoid;border:1px solid #000;margin:0 0 14mm}
-  .mact{display:none!important}
-}
-
-/* ---------- MEMBER PAGE (scoped, lighter look) ---------- */
-.mp{--mp-bg:#f6f7fb;--mp-ink:#1c2541;--mp-muted:#6b7491;--mp-line:#e6e9f2;--mp-red:#a8212b;--mp-red-d:#861a22;--mp-gold:#f0b429;min-height:100vh;background:var(--mp-bg);color:var(--mp-ink)}
-.mp-top{padding:26px 18px 8px;text-align:center}
-.mp-top .mp-title{font-weight:700;font-size:1.2rem;line-height:1.3}
-.mp-top .mp-sub{color:var(--mp-muted);font-size:.85rem;margin-top:2px}
-.mp-top .mp-title,.mp-idcard-band .mp-sangam{text-transform:uppercase;letter-spacing:.03em}
-.mp-band{height:6px;background:linear-gradient(90deg,var(--mp-gold),var(--mp-red))}
-.mp-wrap{max-width:560px;margin:0 auto;padding:14px 16px 48px}
-.mp-lookup{background:#fff;border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);margin-bottom:18px}
-.mp-lookup label{display:block;font-weight:600;font-size:.92rem;margin:0 0 6px}
-.mp-lookup input{width:100%;font:inherit;font-family:'IBM Plex Mono',monospace;font-size:1.2rem;letter-spacing:.06em;padding:12px 14px;border:1px solid #cfd5e4;border-radius:12px;min-height:52px;background:#fff}
-.mp-lookup input:focus{outline:3px solid var(--mp-gold);outline-offset:1px;border-color:var(--mp-ink)}
-.mp-help{color:var(--mp-muted);font-size:.86rem;margin:8px 0 0}
-.mp-btn{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--mp-red);color:#fff;font:inherit;font-weight:700;font-size:1.02rem;margin-top:12px;cursor:pointer}
-.mp-btn:hover{background:var(--mp-red-d)}
-.mp-btn.ghost{background:#fff;color:var(--mp-ink);border:1px solid #cfd5e4}
-.mp-btn[disabled]{opacity:.6}
-.mp .msg{text-align:center}
-.mp-idcard{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(20,30,60,.06),0 10px 30px rgba(20,30,60,.08);margin-bottom:18px}
-.mp-idcard-band{background:linear-gradient(120deg,var(--mp-red),var(--mp-red-d));color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem;letter-spacing:.02em}
-.mp-idcard-body{padding:18px 20px 20px}
-.mp-eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mp-muted);font-weight:600}
-.mp-bigid{font:600 clamp(1.7rem,8vw,2.4rem)/1.15 'IBM Plex Mono',monospace;color:var(--mp-red);margin:4px 0 8px;overflow-wrap:anywhere}
-.mp-name2{font-size:1.35rem;font-weight:700;line-height:1.25}
-.mp-meta{color:var(--mp-muted);font-size:.92rem;margin-top:2px}
-.mp-where{margin-top:14px;padding:12px 14px;background:#f6f7fb;border-radius:12px;border-left:4px solid var(--mp-gold)}
-.mp-where .mp-addr{font-size:1.02rem;font-weight:600;margin-top:4px;line-height:1.45}
-.mp-zone{display:inline-block;background:var(--mp-gold);color:var(--mp-ink);font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:999px}
-.mp-chip{display:inline-block;font-size:.76rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:10px}
-.mp-chip.ok{background:#dcf2e6;color:#1e7a4c}
-.mp-chip.off{background:#f3dede;color:#b3261e}
-.mp-chip.mar{background:#e9edf8;color:var(--mp-ink)}
-.mp-note{color:#b3261e;font-size:.9rem;margin:10px 0 0;font-weight:600}
-.mp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.mp-stats div{background:#f6f7fb;border-radius:12px;padding:10px 6px;text-align:center}
-.mp-stats b{display:block;font:600 1.4rem/1.1 'IBM Plex Mono',monospace;color:var(--mp-ink)}
-.mp-stats span{font-size:.78rem;color:var(--mp-muted)}
-.mp-group{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.06);margin-bottom:18px}
-.mp-group-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 0}
-.mp-gid{font:600 1rem 'IBM Plex Mono',monospace;color:var(--mp-ink)}
-.mp-addr{margin:8px 18px 0;font-size:.98rem;font-weight:600;line-height:1.45}
-.mp-group .mp-stats{padding:0 18px}
-.mp-list{padding:0 10px 10px}
-.mp-row{display:flex;gap:12px;align-items:center;padding:12px 10px;border-radius:12px;margin-top:6px}
-.mp-row.is-me{background:#fff7e0}
-.mp-row.is-off{opacity:.62}
-.mp-av{width:40px;height:40px;border-radius:50%;background:#e9edf8;color:var(--mp-ink);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
-.mp-row.is-me .mp-av{background:var(--mp-gold)}
-.mp-info{flex:1;min-width:0}
-.mp-row-name{font-weight:700;font-size:1.02rem;overflow-wrap:anywhere}
-.mp-row-sub{color:var(--mp-muted);font-size:.86rem}
-.mp-you{background:var(--mp-ink);color:#fff;font-size:.7rem;padding:1px 7px;border-radius:999px;margin-left:4px;vertical-align:middle}
-.mp-row-right{text-align:right;flex:none}
-.mp-rid{font:600 .84rem 'IBM Plex Mono',monospace;color:var(--mp-ink)}
-.mp-foot{color:var(--mp-muted);font-size:.84rem;text-align:center;margin:18px 0 0}
-@media print{
-  .noprint,.mp-lookup,.mp-groups,.mp-actions,.mp-top,.mp-band,.mp-foot{display:none!important}
-  body.printing-card .mp-idcard{box-shadow:none;border:1px solid #000;max-width:440px;margin:0 auto}
-  body.printing-card .mp-wrap{padding:0}
-  body{background:#fff}
-}
-
-/* ---------- MEMBER PAGE: responsive (phone, tablet, laptop, embedded) ---------- */
-.mp{min-height:0}
-.mp-grid{display:block}
-.mp-side,.mp-main{min-width:0}
-.mp-lookup input{font-size:18px}
-.mp-btn,.mp-btn.ghost{min-height:52px;font-size:17px}
-.mp-row{min-height:60px}
-@media (max-width:699px){
-    .mp-top{padding:18px 14px 6px}
-  .mp-wrap{padding:10px 12px 36px}
-  .mp-lookup{padding:16px}
-  .mp-idcard-body{padding:16px}
-  .mp-bigid{font-size:clamp(1.5rem,9vw,2rem)}
-  .mp-row{flex-wrap:wrap}
-  .mp-row-right{width:100%;display:flex;justify-content:space-between;align-items:center;padding-left:52px;margin-top:-4px}
-}
-@media (min-width:700px) and (max-width:1023px){
-  .mp-wrap{max-width:760px}
-  .mp-groups{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
-  .mp-groups .mp-group{margin-bottom:0}
-  .mp-idcard{margin-bottom:16px}
-}
-@media (min-width:1024px){
-  .mp-wrap{max-width:1140px;padding:18px 24px 48px}
-  .mp-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
-  .mp-side{position:sticky;top:16px}
-  .mp-groups .mp-group{margin-bottom:18px}
-}
-@media print{
-  
-  body.printing-card .mp-main,body.printing-card .mp-lookup,body.printing-card   body.printing-card .mp-side{position:static}
-}
-
-/* ---------- RICH LOOK (member page only, overrides the rules above) ---------- */
-.mp{background:radial-gradient(1200px 520px at 50% -160px,#f8e9c6 0%,rgba(248,233,198,0) 62%),#f6f7fb}
-.mp-band{height:8px;background:repeating-linear-gradient(90deg,#f0b429 0 16px,#a8212b 16px 22px,#1c2541 22px 24px,#a8212b 24px 30px)}
-.mp-top{position:relative;overflow:hidden;padding:34px 18px 28px;background:linear-gradient(135deg,#1c2541 0%,#2d3b6b 55%,#861a22 130%);color:#fff}
-.mp-top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(240,180,41,.16) 0 14px,transparent 14px 28px);pointer-events:none}
-.mp-top::after{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(240,180,41,.22),rgba(240,180,41,0) 70%);pointer-events:none}
-.mp-top .mp-title{position:relative;color:#fff;font-size:1.32rem;letter-spacing:.06em}
-.mp-top .mp-sub{position:relative;color:#f6d77a;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;margin-top:6px}
-.mp-lookup{position:relative;overflow:hidden;border:1px solid #ece3cf}
-.mp-lookup::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#f0b429,#a8212b)}
-.mp-lookup label{color:#1c2541;letter-spacing:.02em}
-.mp-lookup input{border-color:#d9cfb8;background:#fffdf7}
-.mp-btn{background:linear-gradient(135deg,#a8212b,#861a22);box-shadow:0 8px 18px rgba(168,33,43,.28);letter-spacing:.02em}
-.mp-btn:hover{background:linear-gradient(135deg,#8f1c25,#6f151c);box-shadow:0 10px 22px rgba(168,33,43,.36)}
-.mp-btn.ghost{background:#fff;color:#1c2541;border:1px solid #d9cfb8;box-shadow:none}
-.mp-idcard{position:relative;border:1px solid rgba(240,180,41,.6);background:linear-gradient(180deg,#ffffff 0%,#fffdf5 100%)}
-.mp-idcard::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(168,33,43,.10),rgba(168,33,43,0) 70%);pointer-events:none}
-.mp-idcard-band{background:linear-gradient(120deg,#a8212b,#861a22 60%,#1c2541);text-transform:uppercase;font-size:.76rem;letter-spacing:.08em;position:relative}
-.mp-idcard-body{position:relative;z-index:1}
-.mp-eyebrow{color:#8a6d1c}
-.mp-bigid{background:linear-gradient(90deg,#a8212b,#c9872a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-.mp-name2{color:#1c2541}
-.mp-where{background:linear-gradient(90deg,#fff3d1,#fffaf0 60%,#ffffff);border-left:4px solid #f0b429;border-radius:14px}
-.mp-zone{background:linear-gradient(135deg,#f0b429,#d99a1e);color:#1c2541;box-shadow:0 2px 6px rgba(217,154,30,.35)}
-.mp-chip.ok{box-shadow:inset 0 0 0 1px rgba(30,122,76,.22)}
-.mp-chip.off{box-shadow:inset 0 0 0 1px rgba(179,38,30,.22)}
-.mp-stats div{border-radius:14px;padding:12px 6px;background:#f6f7fb;border:1px solid transparent}
-.mp-stats div:nth-child(1){background:linear-gradient(160deg,#fbeeee,#f5d9d9);border-color:#f0cccc}
-.mp-stats div:nth-child(1) b{color:#a8212b}
-.mp-stats div:nth-child(2){background:linear-gradient(160deg,#eaf7f0,#d3efdf);border-color:#c5e7d5}
-.mp-stats div:nth-child(2) b{color:#1e7a4c}
-.mp-stats div:nth-child(3){background:linear-gradient(160deg,#f3f5f9,#e3e7f0);border-color:#d9dfeb}
-.mp-stats div:nth-child(3) b{color:#5d6785}
-.mp-stats b{font-size:1.5rem}
-.mp-group{border:1px solid #ece3cf;box-shadow:0 1px 2px rgba(20,30,60,.05),0 12px 30px rgba(20,30,60,.08)}
-.mp-group-head{background:linear-gradient(90deg,#fff3d1 0%,#fffdf7 70%);border-bottom:1px solid #f1e6c8;padding:18px 18px 14px}
-.mp-addr{color:#3a4468}
-.mp-list{padding:6px 10px 12px}
-.mp-row{transition:background .15s ease,box-shadow .15s ease}
-.mp-row:hover{background:#f6f7fb}
-.mp-av{background:linear-gradient(135deg,#1c2541,#3a4a7a);color:#fff;box-shadow:0 3px 8px rgba(28,37,65,.22)}
-.mp-row.is-me{background:linear-gradient(90deg,#fff3d1,#fffaf0);box-shadow:inset 4px 0 0 #f0b429}
-.mp-row.is-me .mp-av{background:linear-gradient(135deg,#f0b429,#c9872a);color:#1c2541}
-.mp-you{background:linear-gradient(135deg,#1c2541,#861a22)}
-.mp-rid{color:#a8212b}
-.mp-foot{color:#6b7491}
-@media (prefers-reduced-motion:no-preference){
-  .mp-lookup,.mp-idcard,.mp-group{animation:mpRise .5s cubic-bezier(.2,.7,.2,1) both}
-  .mp-group:nth-child(2){animation-delay:.1s}
-  .mp-group:nth-child(3){animation-delay:.18s}
-}
-@keyframes mpRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media print{
-  .mp-bigid{color:#a8212b;-webkit-text-fill-color:#a8212b;background:none}
-  .mp-idcard::after{display:none}
-  .mp-idcard-band{background:#a8212b!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .mp-zone,.mp-where,.mp-stats div{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-}
-
-/* ---------- ONE CENTRED COLUMN on every screen size (overrides the wide two-column layout) ---------- */
-@media (min-width:700px){
-  .mp-wrap{max-width:620px;margin:0 auto;padding:14px 16px 48px}
-  .mp-grid{display:block}
-  .mp-side{position:static}
-  .mp-groups{display:block}
-  .mp-groups .mp-group{margin-bottom:18px}
-  .mp-side{max-width:none}
-}
-@media (min-width:1024px){
-  .mp-wrap{max-width:620px;padding:14px 16px 48px}
-}
-
-/* ---------- space below the Print ID card ---------- */
-.mp-actions{margin:0 0 22px}
+.chip.rel{background:#e9edf8;color:var(--ink)}
+.chip.ok{background:#dcf2e6;color:var(--ok)}
+.chip.off{background:#f3dede;color:var(--bad)}
+.chip.me{background:var(--gold);color:var(--ink)}
+.zone{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:999px}
+.idcard{background:linear-gradient(180deg,#fff,#fffdf5);border:1px solid rgba(240,180,41,.6)}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#8a6d1c;font-weight:600}
+.bigid{font:600 clamp(1.6rem,7vw,2.3rem)/1.15 ui-monospace,Menlo,Consolas,monospace;margin:4px 0 6px;background:linear-gradient(90deg,var(--red),#c9872a);-webkit-background-clip:text;background-clip:text;color:transparent;overflow-wrap:anywhere}
+.addr{margin-top:12px;padding:12px 14px;background:linear-gradient(90deg,#fff3d1,#fffaf0);border-left:4px solid var(--gold);border-radius:14px;font-weight:600}
+.row{display:flex;gap:12px;align-items:center;padding:12px 10px;border-radius:12px;margin-top:6px}
+.row.me{background:linear-gradient(90deg,#fff3d1,#fffaf0);box-shadow:inset 4px 0 0 var(--gold)}
+.row.off{opacity:.62}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1c2541,#3a4a7a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.row.me .av{background:linear-gradient(135deg,var(--gold),#c9872a);color:var(--ink)}
+.row .info{flex:1;min-width:0}
+.row .n{font-weight:700;overflow-wrap:anywhere}
+.row .s{color:var(--muted);font-size:.86rem}
+.btn{width:100%;min-height:50px;border:1px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+.btn:hover{background:#eef1f8}
+.foot{color:var(--muted);font-size:.84rem;text-align:center;margin:18px 0 0}
+.grp{font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px;font-weight:600}
+@media print{header,.band,.search-card,.btn,.foot,.hint,.status{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;border:1px solid #000}}
+@media (prefers-reduced-motion:no-preference){.card{animation:rise .45s ease both}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="strip page"></div>
-<div id="app"></div>
-<div id="modal" hidden></div>
+<div class="band"></div>
+<header><h1 id="sangam">Virudhunagar Rajapalayam Velama Naidu Maha Jana Sangam</h1><p>Member page</p></header>
+<main>
+  <section class="card search-card">
+    <div class="field">
+      <label for="zone">Your zone</label>
+      <select id="zone"><option value="">Choose your zone</option><option value="Virudhunagar">Virudhunagar</option><option value="Rajapalayam">Rajapalayam</option></select>
+    </div>
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" disabled autocomplete="off" placeholder="Choose a zone first">
+      <p class="hint" id="hint">Type at least 2 letters of your name, then tap your name.</p>
+    </div>
+    <div class="status" id="status" role="status"></div>
+    <div id="results"></div>
+  </section>
+  <section id="family"></section>
+  <p class="foot">Aadhaar numbers are never shown. The list of names refreshes about every 6 hours.</p>
+</main>
+
 <script>
-var MODE = '<?= mode ?>';
-var BOOT = <?!= boot ?>;
-var S = { token:null, user:null, cfg:null, view:'dash', family:null, ind:null, refresh:null, people:null, indList:null };
+/* ------------------------------------------------------------------
+ * SET THIS: the web app URL from Apps Script (Deploy > Web app).
+ * Use the link WITHOUT ?page=admin.
+ * ---------------------------------------------------------------- */
+var API_URL = 'https://script.google.com/macros/s/AKfycbwG40SfmkKYjfbEdhQws12xMmtvtJV9IBEjGZYl3cSDoweRRWy4iLn3YYf32zhRaEm_Ew/exec';
+var CACHE_HOURS = 6;
+var MAX_RESULTS = 20;
+var ZONE_KEY = 'sangam_names_';
+var state = { zone: '', entries: [], loadedAt: 0 };
 
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
 function $(id){ return document.getElementById(id); }
-function isSuper(){ return !!(S.user && S.user.role==='super'); }
-function roleName(r){ return r==='super' ? 'Super Admin' : 'Admin'; }
-function groupAadhaar(v){ var d=String(v).replace(/\D/g,'').slice(0,12); return d.replace(/(\d{4})(?=\d)/g,'$1 '); }
-function options(list,sel,labeler){ return list.map(function(v){ return '<option value="'+esc(v)+'"'+(v===sel?' selected':'')+'>'+esc(labeler?labeler(v):v)+'</option>'; }).join(''); }
-function modalMsg(t){ var m=$('mmsg'); if(m){ m.className='msg err'; m.textContent=t||''; } }
-function busy(b,on){ if(b){ b.disabled=!!on; } }
-function cancelBtn(){ return '<button type="button" class="btn" data-act="closeModal">Cancel</button>'; }
+function setStatus(text, isErr){ var s=$('status'); s.textContent=text||''; s.className='status'+(isErr?' err':''); }
 
-function call(fn){
-  var args=[].slice.call(arguments,1);
-  return new Promise(function(resolve,reject){
-    var runner=google.script.run
-      .withSuccessHandler(function(r){ (r&&r.ok)?resolve(r.data):reject(new Error((r&&r.error)||'Unknown error')); })
-      .withFailureHandler(function(e){ reject(new Error((e&&e.message)||'Network problem. Please try again.')); });
-    runner[fn].apply(runner,args);
+/* JSON over a script tag (JSONP). Google's web app cannot be called with ordinary requests from another site. */
+var jsonpCounter = 0;
+function jsonp(params){
+  if (window.__jsonp) return window.__jsonp(params);
+  return new Promise(function(resolve, reject){
+    if (!API_URL || API_URL.indexOf('PASTE_') === 0) { reject(new Error('The page is not connected yet.')); return; }
+    var name = 'sangamCb' + (++jsonpCounter) + '_' + Date.now();
+    var script = document.createElement('script');
+    var timer = setTimeout(function(){ cleanup(); reject(new Error('The server took too long. Please try again.')); }, 20000);
+    function cleanup(){ clearTimeout(timer); delete window[name]; if (script.parentNode) script.parentNode.removeChild(script); }
+    window[name] = function(reply){
+      cleanup();
+      if (reply && reply.ok) resolve(reply.data); else reject(new Error((reply && reply.error) || 'Something went wrong.'));
+    };
+    script.onerror = function(){ cleanup(); reject(new Error('Could not reach the server. Check your connection and try again.')); };
+    var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(params[k]); });
+    qs.push('callback='+encodeURIComponent(name));
+    script.src = API_URL + '?' + qs.join('&');
+    document.body.appendChild(script);
   });
 }
-function adminCall(fn){
-  var args=[].slice.call(arguments,1);
-  return call.apply(null,[fn,S.token].concat(args)).catch(function(e){
-    if(e.message==='SESSION'){ S.token=null; renderLogin('Your session ended. Please sign in again.'); }
-    throw e;
+
+/* Names for one zone. Kept in this browser for 6 hours, so reopening the page does not call the server. */
+function loadNames(zone){
+  var key = ZONE_KEY + zone;
+  var cached = null;
+  try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch(e) { cached = null; }
+  if (cached && (Date.now() - cached.t) < CACHE_HOURS * 3600 * 1000) {
+    return Promise.resolve({ data: cached.data, fresh: false });
+  }
+  return jsonp({ api: 'index', zone: zone }).then(function(data){
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), data: data })); } catch(e) {}
+    return { data: data, fresh: true };
   });
 }
 
-/* member page: placeholder until Stage 3 */
-function renderMember(){
-  $('app').innerHTML='<div class="mp"><header class="mp-top"><div class="mp-title">'+esc(BOOT.name)+'</div><div class="mp-sub">Member page</div></header>'
-    +'<div class="mp-wrap"><section class="mp-lookup"><p class="mp-help">The member page is being rebuilt for the new version.</p></section></div></div>';
-}
+$('zone').addEventListener('change', function(){
+  var zone = this.value;
+  state = { zone: zone, entries: [], loadedAt: 0 };
+  $('results').innerHTML = ''; $('family').innerHTML = '';
+  $('name').value = ''; $('name').disabled = true;
+  if (!zone) { $('hint').textContent = 'Choose your zone first.'; setStatus(''); return; }
+  setStatus('Loading names...');
+  loadNames(zone).then(function(r){
+    state.entries = (r.data.entries || []).slice().sort(function(a,b){ return a.n.localeCompare(b.n); });
+    state.loadedAt = r.data.generated || '';
+    $('name').disabled = false; $('name').focus();
+    $('hint').textContent = 'Type at least 2 letters of your name, then tap your name.';
+    setStatus(state.entries.length ? 'Names updated: ' + state.loadedAt : 'No names found for this zone yet.');
+  }).catch(function(e){ setStatus(e.message, true); });
+});
 
-/* shell */
-function shell(inner,tabs){
-  $('app').innerHTML='<header class="top"><div><div class="brand-name">'+esc(BOOT.name)+'</div><div class="brand-sub">Committee'+(S.user?' &middot; '+esc(S.user.name)+' ('+esc(roleName(S.user.role))+')':'')+'</div></div>'
-    +'<div class="top-r">'+(S.token?'<button class="btn ghost sm" data-act="changePin">Change PIN</button><button class="btn ghost sm" data-act="logout">Sign out</button>':'')+'</div></header>'
-    +(tabs||'')+'<main>'+inner+'</main>';
-}
-function adminShell(inner){ shell(inner,tabsHtml()); }
-function tabsHtml(){
-  var items=[['dash','Dashboard'],['fams','Families'],['inds','Individuals'],['trash','Trash']];
-  if(isSuper()){ items.push(['team','Team']); items.push(['log','Activity']); }
-  var on=function(v){ return S.view===v || (S.view==='fam'&&v==='fams') || (S.view==='ind'&&v==='inds') || (S.view.indexOf('new')===0&&v==='dash'); };
-  return '<nav class="tabs noprint">'+items.map(function(i){ return '<button data-act="nav" data-v="'+i[0]+'" class="'+(on(i[0])?'on':'')+'">'+i[1]+'</button>'; }).join('')+'</nav>';
-}
-function renderLogin(note){
-  S.user=null;
-  shell('<section class="panel" style="max-width:420px;margin:30px auto"><h1>Committee sign in</h1>'
-    +'<form data-form="login"><label for="u">Username</label><input id="u" autocomplete="username" autocapitalize="none">'
-    +'<label for="p">PIN</label><input id="p" type="password" inputmode="numeric" autocomplete="current-password">'
-    +'<div id="msg" class="msg err" role="alert">'+esc(note||'')+'</div>'
-    +'<button class="btn primary block" type="submit">Sign in</button></form></section>');
-}
-function loadApp(){
-  shell('<p class="muted">Loading...</p>');
-  adminCall('api_bootstrap').then(function(b){ S.cfg=b; S.user=b.user; showView(S.view); })
-    .catch(function(e){ if(e.message!=='SESSION') renderLogin(e.message); });
-}
-function showView(v){
-  S.view=v;
-  if(v==='dash') return viewDash();
-  if(v==='fams') return viewFamilies();
-  if(v==='fam') return viewFamily();
-  if(v==='inds') return viewIndividuals();
-  if(v==='ind') return viewIndividual();
-  if(v==='newfam') return viewNewFamily();
-  if(v==='newind') return viewNewIndividual();
-  if(v==='trash') return viewTrash();
-  if(v==='team') return viewTeam();
-  if(v==='log') return viewLog();
-}
-function refresh(){ if(S.refresh) S.refresh(); else showView(S.view); }
-
-/* dashboard */
-function viewDash(){
-  S.refresh=viewDash;
-  adminShell('<h1>Dashboard</h1><div id="tiles">Loading...</div><h2>All people</h2>'
-    +'<div class="panel"><label for="pq">Search by name or member ID</label><input id="pq" autocomplete="off">'
-    +'<label>Zone</label><select id="pz"><option value="">All zones</option>'+options(S.cfg.zones,'')+'</select></div>'
-    +'<div id="plist">Loading...</div>'
-    +'<div class="actions"><button class="btn primary" data-act="nav" data-v="newfam">New family</button><button class="btn" data-act="nav" data-v="newind">New individual</button></div>');
-  adminCall('api_bootstrap').then(function(b){ S.cfg=b; renderTiles(b.stats); }).catch(function(e){ $('tiles').innerHTML='<p class="msg err">'+esc(e.message)+'</p>'; });
-  adminCall('api_listPeople').then(function(l){ S.people=l; renderPeople(); }).catch(function(e){ $('plist').innerHTML='<p class="msg err">'+esc(e.message)+'</p>'; });
-}
-function renderTiles(st){
-  var zones=Object.keys(st.byZone).map(function(z){
-    var x=st.byZone[z];
-    return '<tr><td>'+esc(z)+'</td><td>'+(x.members||0)+'</td><td>'+(x.dependants||0)+'</td><td>'+(x.individuals||0)+'</td></tr>';
+$('name').addEventListener('input', function(){
+  var q = this.value.trim().toLowerCase();
+  if (q.length < 2) { $('results').innerHTML = ''; $('hint').textContent = 'Type at least 2 letters of your name.'; return; }
+  $('hint').textContent = '';
+  var all = state.entries.filter(function(e){ return e.n.toLowerCase().indexOf(q) >= 0; });
+  var shown = all.slice(0, MAX_RESULTS);
+  if (!shown.length) { $('results').innerHTML = '<p class="hint">No name matches. Check the spelling, or ask the office.</p>'; return; }
+  var note = all.length > MAX_RESULTS ? '<p class="hint">Showing ' + MAX_RESULTS + ' of ' + all.length + '. Type more letters to narrow it down.</p>' : '';
+  $('results').innerHTML = note + shown.map(function(e, i){
+    var under = e.r === 'Head' ? 'Head of family' : (e.r + ' of ' + e.hn);
+    return '<button class="result" data-i="' + i + '"><div class="nm">' + esc(e.n) + '<span class="chip ' + (e.r==='Head'?'head':'rel') + '">' + esc(e.r) + '</span></div>'
+      + '<div class="sub">' + esc(under) + ' &middot; ' + esc(state.zone) + '</div></button>';
   }).join('');
-  $('tiles').innerHTML='<div class="tiles">'
-    +'<div class="tile"><div class="l">Members (heads)</div><div class="n">'+st.heads+'</div></div>'
-    +'<div class="tile"><div class="l">Dependants</div><div class="n">'+st.dependants+'</div></div>'
-    +'<div class="tile"><div class="l">Individuals</div><div class="n">'+st.individuals+'</div></div></div>'
-    +'<h2>By zone</h2><div class="panel tablewrap"><table><thead><tr><th>Zone</th><th>Members</th><th>Dependants</th><th>Individuals</th></tr></thead><tbody>'+zones+'</tbody></table></div>';
-}
-function renderPeople(){
-  var box=$('plist'); if(!box||!S.people) return;
-  var q=(($('pq')&&$('pq').value)||'').trim().toLowerCase(), z=($('pz')&&$('pz').value)||'';
-  var items=S.people.filter(function(p){
-    if(z && p.zone!==z) return false;
-    return !q || p.name.toLowerCase().indexOf(q)>=0 || (p.member_id||'').toLowerCase().indexOf(q)>=0;
+  $('results').querySelectorAll('.result').forEach(function(btn){
+    btn.addEventListener('click', function(){ openFamily(shown[Number(this.getAttribute('data-i'))]); });
   });
-  box.innerHTML='<p class="muted">'+items.length+' of '+S.people.length+'</p><div class="panel tablewrap"><table><thead><tr><th>Member ID</th><th>Name</th><th>Role</th><th>Family</th><th>Zone</th><th>Status</th></tr></thead><tbody>'
-    +items.map(function(p){
-      return '<tr data-act="openRow" data-ref="'+esc(p.ref)+'" data-fam="'+esc(p.family_id)+'" style="cursor:pointer"><td>'+esc(p.member_id||'-')+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.role)+'</td><td>'+esc(p.family_id||'-')+'</td><td>'+esc(p.zone)+'</td><td>'+(p.status==='Active'?'Active':'<span class="chip off">Inactive</span>')+'</td></tr>';
-    }).join('')+'</tbody></table></div>';
-}
-
-/* families */
-function viewFamilies(){
-  S.refresh=viewFamilies;
-  adminShell('<h1>Families</h1><form data-form="findFam" class="panel"><label for="fq">Search by family ID, head, member name or address</label><input id="fq" autocomplete="off">'
-    +'<label>Zone</label><select id="fz"><option value="">All zones</option>'+options(S.cfg.zones,'')+'</select>'
-    +'<div id="msg" class="msg" role="alert"></div><button class="btn primary block" type="submit">Search</button></form><div id="fres">Loading...</div>');
-  runFamilySearch('','');
-}
-function runFamilySearch(q,z){
-  adminCall('api_families',q,z).then(function(r){
-    var box=$('fres'); if(!box) return;
-    box.innerHTML='<p class="muted">'+(r.total>r.families.length?'Showing '+r.families.length+' of '+r.total+'.':r.total+' found')+'</p>'
-      +r.families.map(function(f){
-        return '<button class="frow" data-act="openFamily" data-id="'+esc(f.family_id)+'"><div class="a">'+esc(f.head_id||'No head ID')+'</div><div class="b">'+esc(f.head_name)+'</div>'
-          +'<div class="c">'+esc(f.zone)+' &middot; '+f.count+' person'+(f.count===1?'':'s')+' &middot; '+esc(f.address.slice(0,70))+'</div></button>';
-      }).join('');
-  }).catch(function(e){ $('fres').innerHTML='<p class="msg err">'+esc(e.message)+'</p>'; });
-}
-function openFamily(id){
-  S.view='fam'; S.ind=null; S.refresh=function(){ openFamily(id); };
-  adminShell('<p class="muted">Loading...</p>');
-  adminCall('api_getFamily',id).then(function(f){ S.family=f; viewFamily(); })
-    .catch(function(e){ adminShell('<p class="msg err">'+esc(e.message)+'</p>'); });
-}
-function personRow(m,isHead){
-  var off=m.status!=='Active', acts=[];
-  var isChild=(m.label==='Son'||m.label==='Daughter');
-  if(!off) acts.push('<button class="btn sm" data-act="editPerson" data-ref="'+esc(m.ref)+'">Edit</button>');
-  if(!isHead && !off && isChild){
-    acts.push('<button class="btn sm" data-act="marry" data-ref="'+esc(m.ref)+'">Marriage</button>');
-    acts.push('<button class="btn sm" data-act="moveOut" data-ref="'+esc(m.ref)+'">Move out to new family</button>');
-  }
-  if(!isHead && !off) acts.push('<button class="btn sm" data-act="moveToFamily" data-ref="'+esc(m.ref)+'">Move to other family</button>');
-  if(!off) acts.push('<button class="btn sm danger" data-act="deactivate" data-ref="'+esc(m.ref)+'" data-head="'+(isHead?1:0)+'">Deactivate</button>');
-  if(off) acts.push('<button class="btn sm" data-act="reactivate" data-ref="'+esc(m.ref)+'">Reactivate</button>');
-  if(!isHead) acts.push('<button class="btn sm danger" data-act="deletePerson" data-ref="'+esc(m.ref)+'">Delete</button>');
-  var reason=off?'<div class="reason">Inactive'+(m.inactive_reason?': '+esc(m.inactive_reason):'')+(m.inactive_note?' - '+esc(m.inactive_note):'')+(m.inactive_on?' ('+esc(m.inactive_on)+')':'')+'</div>':'';
-  return '<div class="mrow'+(off?' off':'')+'"><div class="mid">'+esc(m.member_id||'')+'</div><div class="mmain">'
-    +'<div class="mname">'+esc(m.name)+' <span class="chip '+(isHead?'head':'mar')+'">'+esc(m.label)+'</span>'+(off?' <span class="chip off">Inactive</span>':' <span class="chip on">Active</span>')+'</div>'
-    +'<div class="mmeta">'+esc(m.gender)+' &middot; Blood group '+esc(m.blood_group)+' &middot; Marital: '+esc(m.marital_status)+'</div>'
-    +reason+(isSuper()&&m.aadhaar?'<div class="maad">Aadhaar '+esc(m.aadhaar)+'</div>':'')
-    +'<div class="mact noprint">'+acts.join('')+'</div></div></div>';
-}
-function viewFamily(){
-  var f=S.family, h=f.head, active=f.status==='Active';
-  var deps=f.members.map(function(m){ return personRow(m,false); }).join('') || '<p class="muted" style="padding:12px 18px">No dependants.</p>';
-  var hasSpouse=f.members.some(function(m){ return m.label==='Spouse' && m.status==='Active'; });
-  var btns=active?('<button class="btn" data-act="addDependant" data-rel="Spouse"'+(hasSpouse?' disabled title="Already has a spouse"':'')+'>+ Add spouse</button>'
-    +'<button class="btn" data-act="addDependant" data-rel="Child">+ Add child</button>'
-    +'<button class="btn" data-act="addExisting">+ Add existing person</button>'
-    +'<button class="btn" data-act="editFamily">Edit zone / address</button>'
-    +'<button class="btn danger" data-act="familyOut">Whole family moves out</button>'
-    +'<button class="btn danger" data-act="deleteFamily">Delete family</button>'):'<p class="muted">This family has ended.</p>';
-  adminShell('<div class="actions noprint"><button class="btn sm" data-act="nav" data-v="fams">&larr; Families</button></div>'
-    +'<article class="gcard"><div class="strip"></div><div class="ghead"><div><div class="eyebrow">Membership</div><div class="gid">'+esc(h?h.member_id:'No head ID')+'</div></div><div class="fzone">'+esc(f.zone)+'</div></div>'
-    +'<div class="gaddr">'+esc(f.address)+(active?'':' <span class="chip off">Ended</span>')+'</div>'
-    +'<div class="sec">Head</div>'+(h?personRow(h,true):'<p class="muted" style="padding:12px 18px">No head.</p>')
-    +'<div class="sec">Dependants (no ID until they become head)</div>'+deps
-    +(f.retired_ids.length?'<div class="sec">Retired IDs</div><div class="mrow"><div class="mmeta">'+esc(f.retired_ids.join(', '))+'</div></div>':'')
-    +'</article><div class="actions noprint">'+btns+'</div>');
-  S.refresh=function(){ openFamily(f.family_id); };
-}
-function findMember(ref){
-  var f=S.family;
-  if(f){
-    if(f.head && f.head.ref===ref) return f.head;
-    var m=f.members.filter(function(x){ return x.ref===ref; })[0];
-    if(m) return m;
-  }
-  if(S.ind && S.ind.person && S.ind.person.ref===ref) return S.ind.person;
-  return null;
-}
-
-/* individuals */
-function viewIndividuals(){
-  S.refresh=viewIndividuals;
-  adminShell('<h1>Individuals</h1><p class="muted">People who are not in a family yet. Make them head of a new family, or add them to a family.</p>'
-    +'<div class="actions"><button class="btn primary" data-act="nav" data-v="newind">+ New individual</button></div>'
-    +'<div class="panel" style="margin-top:12px"><label for="iq">Search by name</label><input id="iq" autocomplete="off"></div><div id="indList">Loading...</div>');
-  adminCall('api_listPeople').then(function(l){ S.indList=l.filter(function(p){ return p.role==='Individual'; }); renderIndList(); })
-    .catch(function(e){ $('indList').innerHTML='<p class="msg err">'+esc(e.message)+'</p>'; });
-}
-function renderIndList(){
-  var box=$('indList'); if(!box||!S.indList) return;
-  var q=(($('iq')&&$('iq').value)||'').trim().toLowerCase();
-  var items=S.indList.filter(function(p){ return !q || p.name.toLowerCase().indexOf(q)>=0; });
-  box.innerHTML=items.length?items.map(function(p){
-    return '<button class="frow" data-act="openInd" data-ref="'+esc(p.ref)+'"><div class="b">'+esc(p.name)+'</div><div class="c">'+esc(p.zone)+' &middot; '+esc(p.marital_status)+'</div></button>';
-  }).join(''):'<p class="muted">No individuals found.</p>';
-}
-function openInd(ref){
-  S.view='ind'; S.family=null; S.refresh=function(){ openInd(ref); };
-  adminShell('<p class="muted">Loading...</p>');
-  adminCall('api_getPerson',ref).then(function(d){ S.ind=d; viewIndividual(); })
-    .catch(function(e){ adminShell('<p class="msg err">'+esc(e.message)+'</p>'); });
-}
-function viewIndividual(){
-  var d=S.ind, p=d.person, off=d.status!=='Active', ref=p.ref;
-  var acts=off?'<button class="btn" data-act="reactivate" data-ref="'+esc(ref)+'">Reactivate</button><button class="btn danger" data-act="deletePerson" data-ref="'+esc(ref)+'">Delete</button>'
-    :'<button class="btn primary" data-act="makeHead" data-ref="'+esc(ref)+'">Make head of new family</button>'
-    +'<button class="btn" data-act="addToFamily" data-ref="'+esc(ref)+'">Add to a family</button>'
-    +'<button class="btn" data-act="editPerson" data-ref="'+esc(ref)+'">Edit</button>'
-    +'<button class="btn danger" data-act="deactivate" data-ref="'+esc(ref)+'" data-head="0">Deactivate</button>'
-    +'<button class="btn danger" data-act="deletePerson" data-ref="'+esc(ref)+'">Delete</button>';
-  adminShell('<div class="actions noprint"><button class="btn sm" data-act="nav" data-v="inds">&larr; Individuals</button></div>'
-    +'<article class="gcard"><div class="strip"></div><div class="ghead"><div><div class="eyebrow">Individual (no ID until made head)</div><div class="gid">'+esc(p.name)+'</div></div><div class="fzone">'+esc(d.zone)+'</div></div></article>'
-    +'<div class="panel"><div class="mmeta">'+esc(p.gender)+' &middot; Blood group '+esc(p.blood_group)+' &middot; Marital: '+esc(p.marital_status)+'</div>'
-    +(off?'<div class="reason">Inactive'+(p.inactive_reason?': '+esc(p.inactive_reason):'')+(p.inactive_note?' - '+esc(p.inactive_note):'')+'</div>':'')
-    +(isSuper()&&p.aadhaar?'<div class="maad">Aadhaar '+esc(p.aadhaar)+'</div>':'')+'</div>'
-    +'<div class="actions noprint">'+acts+'</div>');
-}
-
-/* new family / new individual */
-function personFields(opts){
-  var c=S.cfg;
-  var marital = opts.role==='Spouse' ? '<label>Marital status</label><input value="Married" disabled>'
-    : '<label>Marital status</label><select class="f-mar">'+options(c.marital,opts.marital||'Unmarried')+'</select>';
-  return '<label>Name (English letters, no Mr/Mrs/Dr)</label><input class="f-name" autocomplete="off" placeholder="e.g. Murugan K">'
-    +'<div class="row2"><div><label>Gender</label><select class="f-gen"><option value="">Choose...</option>'+options(c.genders,'')+'</select></div>'
-    +'<div><label>Blood group</label><select class="f-blood">'+options(c.blood,'Unknown')+'</select></div></div>'
-    +marital
-    +'<label>Aadhaar number'+(opts.aadhaarRequired?' (required)':' (optional)')+'</label><input class="f-aad aadin" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="XXXX XXXX XXXX">';
-}
-function gatherPerson(root){
-  var m=root.querySelector('.f-mar');
-  return { name:root.querySelector('.f-name').value, gender:root.querySelector('.f-gen').value,
-    blood:root.querySelector('.f-blood').value, aadhaar:root.querySelector('.f-aad').value, marital: m?m.value:'Married' };
-}
-function viewNewFamily(){
-  S.refresh=viewNewFamily;
-  adminShell('<h1>New family</h1><p class="muted">The head of a new family needs an Aadhaar number. Their ID is issued when you save.</p>'
-    +'<form data-form="newFamily" class="panel"><div class="row2"><div><label>Zone</label><select id="zone"><option value="">Choose...</option>'+options(S.cfg.zones,'')+'</select></div><div></div></div>'
-    +'<label>Address</label><textarea id="addr"></textarea>'
-    +'<fieldset class="pblock" id="headbox"><legend>Head of family</legend>'+personFields({role:'Head',aadhaarRequired:true})+'</fieldset>'
-    +'<div id="msg" class="msg" role="alert"></div><div class="actions"><button class="btn primary" type="submit">Save family and issue ID</button></div></form>');
-}
-function viewNewIndividual(){
-  S.refresh=viewNewIndividual;
-  adminShell('<h1>New individual</h1><p class="muted">A single person, not yet in a family. The address is entered when they become head or join a family.</p>'
-    +'<form data-form="newIndividual" class="panel"><label>Zone</label><select id="zone"><option value="">Choose...</option>'+options(S.cfg.zones,'')+'</select>'
-    +'<fieldset class="pblock" id="headbox"><legend>Person</legend>'+personFields({role:'Individual'})+'</fieldset>'
-    +'<div id="msg" class="msg" role="alert"></div><div class="actions"><button class="btn primary" type="submit">Save</button></div></form>');
-}
-
-/* trash */
-function viewTrash(){
-  S.refresh=viewTrash;
-  adminShell('<h1>Trash</h1><p class="muted">Entries deleted by mistake. Their Aadhaar numbers stay blocked until restored or purged.'+(isSuper()?'':' Only the Super Admin can restore or purge.')+'</p><div id="trashBox">Loading...</div>');
-  adminCall('api_trash').then(function(t){
-    $('trashBox').innerHTML=t.items.length?'<div class="panel tablewrap"><table><thead><tr><th>Item</th><th>Deleted</th><th>By</th><th></th></tr></thead><tbody>'
-      +t.items.map(function(i){
-        var b=isSuper()?'<button class="btn sm" data-act="restore" data-type="'+i.type+'" data-id="'+esc(i.id)+'">Restore</button> <button class="btn sm danger" data-act="purge" data-type="'+i.type+'" data-id="'+esc(i.id)+'">Purge</button>':'';
-        return '<tr><td>'+esc(i.label)+'</td><td>'+esc(i.deleted_on)+'</td><td>'+esc(i.deleted_by)+'</td><td>'+b+'</td></tr>';
-      }).join('')+'</tbody></table></div>':'<p class="muted">Nothing here.</p>';
-  }).catch(function(e){ $('trashBox').innerHTML='<p class="msg err">'+esc(e.message)+'</p>'; });
-}
-
-/* team and activity (Super Admin) */
-function viewTeam(){
-  S.refresh=viewTeam;
-  adminShell('<h1>Team</h1><p class="muted">Admins add and edit people and families. Only you can add or remove Admins and set their PINs.</p><div id="teamBox">Loading...</div>');
-  adminCall('api_listUsers').then(function(us){
-    $('teamBox').innerHTML='<div class="panel tablewrap"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th></th></tr></thead><tbody>'
-      +us.map(function(u){
-        var a=u.role==='super'?'<span class="muted">You</span>':'<button class="btn sm" data-act="resetAdminPin" data-u="'+esc(u.username)+'" data-n="'+esc(u.name)+'">Reset PIN</button> <button class="btn sm danger" data-act="removeAdmin" data-u="'+esc(u.username)+'" data-n="'+esc(u.name)+'">Remove</button>';
-        return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.username)+'</td><td>'+esc(roleName(u.role))+'</td><td>'+a+'</td></tr>';
-      }).join('')+'</tbody></table></div><div class="actions"><button class="btn primary" data-act="newAdmin">+ Add Admin</button></div>';
-  }).catch(function(e){ $('teamBox').innerHTML='<p class="msg err">'+esc(e.message)+'</p>'; });
-}
-function viewLog(){
-  S.refresh=viewLog;
-  adminShell('<h1>Activity</h1><p class="muted">Last 100 actions. Aadhaar numbers and PINs are never written here.</p><div id="logBox">Loading...</div>');
-  adminCall('api_activity').then(function(rows){
-    $('logBox').innerHTML='<div class="panel tablewrap"><table><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody>'
-      +rows.map(function(r){ return '<tr><td>'+esc(r.time)+'</td><td>'+esc(r.user)+'</td><td>'+esc(r.action)+'</td><td>'+esc(r.target)+'</td><td>'+esc(r.details)+'</td></tr>'; }).join('')+'</tbody></table></div>';
-  }).catch(function(e){ $('logBox').innerHTML='<p class="msg err">'+esc(e.message)+'</p>'; });
-}
-
-/* modal */
-function openModal(html){ var m=$('modal'); m.innerHTML='<div class="box">'+html+'</div>'; m.hidden=false; var i=m.querySelector('input,select,textarea'); if(i) i.focus(); }
-function closeModal(){ var m=$('modal'); m.hidden=true; m.innerHTML=''; }
-function pickList(box,btns){ [].slice.call(document.querySelectorAll('.pick')).forEach(function(x){ x.classList.toggle('on',x===btns); }); }
-
-/* events */
-var ACT = {
-  logout:function(){ call('api_logout',S.token); S.token=null; S.user=null; renderLogin(); },
-  nav:function(b){ showView(b.dataset.v); },
-  openFamily:function(b){ openFamily(b.dataset.id); },
-  openInd:function(b){ openInd(b.dataset.ref); },
-  openRow:function(b){ if(b.dataset.fam){ openFamily(b.dataset.fam); } else { openInd(b.dataset.ref); } },
-  closeModal:function(){ closeModal(); },
-
-  changePin:function(){
-    openModal('<h2>Change PIN</h2><form data-form="changePin"><label>Current PIN</label><input id="op" type="password" inputmode="numeric" autocomplete="current-password">'
-      +'<label>New PIN (6 to 10 digits)</label><input id="np" type="password" inputmode="numeric" autocomplete="new-password"><div id="mmsg" class="msg"></div>'
-      +'<div class="actions"><button class="btn primary" type="submit">Save PIN</button>'+cancelBtn()+'</div></form>');
-  },
-
-  editFamily:function(){
-    var f=S.family;
-    openModal('<h2>Edit family '+esc(f.family_id)+'</h2><form data-form="editFamily"><label>Zone</label><select id="ez">'+options(S.cfg.zones,f.zone)+'</select>'
-      +'<p class="muted" style="margin:4px 0 0">Changing the zone reissues the head\'s ID.</p><label>Address</label><textarea id="ea">'+esc(f.address)+'</textarea>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Save</button>'+cancelBtn()+'</div></form>');
-  },
-
-  editPerson:function(b){
-    var ref=b.dataset.ref, m=findMember(ref), c=S.cfg;
-    openModal('<h2>Edit '+esc(m.name)+'</h2><form data-form="editPerson" data-ref="'+esc(ref)+'" data-mar="'+esc(m.marital_status)+'">'
-      +'<label>Name</label><input id="en" value="'+esc(m.name)+'">'
-      +'<div class="row2"><div><label>Gender</label><select id="eg">'+options(c.genders,m.gender)+'</select></div>'
-      +'<div><label>Blood group</label><select id="eb">'+options(c.blood,m.blood_group)+'</select></div></div>'
-      +'<label>Marital status</label><select id="em">'+options(c.marital,m.marital_status)+'</select>'
-      +'<label>Aadhaar number</label><input id="ea2" class="aadin" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="Leave blank to keep the current number">'
-      +'<p class="muted" style="margin:4px 0 0">Changing gender or Aadhaar reissues the head\'s ID. Changing the name does not.</p>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Save</button>'+cancelBtn()+'</div></form>');
-  },
-
-  deactivate:function(b){
-    var ref=b.dataset.ref, isHead=b.dataset.head==='1', f=S.family;
-    var m=findMember(ref), hint='', nextSel='';
-    if(isHead && f){
-      var spouse=f.members.some(function(x){ return x.label==='Spouse' && x.status==='Active'; });
-      var kids=f.members.filter(function(x){ return (x.label==='Son'||x.label==='Daughter') && x.status==='Active' && x.marital_status==='Unmarried'; });
-      if(spouse){ hint='<p class="muted">The spouse becomes head and gets a new ID.</p>'; }
-      else if(kids.length){ nextSel='<label>Next head (unmarried child)</label><select id="dnext">'+kids.map(function(k){ return '<option value="'+esc(k.ref)+'">'+esc(k.name)+' ('+esc(k.label)+')</option>'; }).join('')+'</select>'; }
-      else { hint='<p class="muted">No spouse or unmarried child: the family will end and its members will be deactivated.</p>'; }
-      if(spouse || kids.length) hint+='<label>Aadhaar of the new head (if not on record)</label><input id="dnaad" class="aadin" inputmode="numeric" maxlength="14" autocomplete="off">';
-    }
-    openModal('<h2>Deactivate '+esc(m.name)+'</h2><p class="muted">They stay on record as Inactive, with the reason.</p>'
-      +'<form data-form="deactivate" data-ref="'+esc(ref)+'"><label>Reason</label><select id="dr"><option value="">Choose...</option>'+options(S.cfg.reasons,'')+'</select>'
-      +'<label>Note (required for Others)</label><input id="dn" autocomplete="off">'+nextSel+hint
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn danger" type="submit">Deactivate</button>'+cancelBtn()+'</div></form>');
-  },
-  reactivate:function(b){
-    busy(b,true);
-    adminCall('api_reactivate',b.dataset.ref).then(function(){ refresh(); }).catch(function(e){ alert(e.message); }).then(function(){ busy(b,false); });
-  },
-
-  addDependant:function(b){
-    var rel=b.dataset.rel;
-    openModal('<h2>Add '+(rel==='Spouse'?'spouse':'child')+' to '+esc(S.family.family_id)+'</h2><form data-form="addDependant" data-rel="'+rel+'">'
-      +personFields({role:rel})+'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Save</button>'+cancelBtn()+'</div></form>');
-  },
-  addExisting:function(){
-    openModal('<h2>Add existing person</h2><p class="muted">Search for someone already in the sangam.</p>'
-      +'<label>Name</label><input id="xq" autocomplete="off"><div class="actions"><button type="button" class="btn sm" data-act="xSearch">Search</button></div>'
-      +'<div id="xres"></div><input type="hidden" id="xref"><div id="xpicked" class="muted" style="margin-top:6px"></div>'
-      +'<form data-form="addExisting"><label>Relation in this family</label><select id="xrel"><option value="Child">Child</option><option value="Spouse">Spouse</option></select>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Add</button>'+cancelBtn()+'</div></form>');
-  },
-  xSearch:function(b){
-    busy(b,true);
-    adminCall('api_searchPeople',$('xq').value).then(function(r){
-      $('xres').innerHTML=r.people.length?r.people.map(function(p){
-        return '<button type="button" class="pick" data-act="xPick" data-ref="'+esc(p.ref)+'" data-status="'+esc(p.status)+'" data-label="'+esc(p.name+' ('+p.status+')')+'">'+esc(p.name)+' &middot; '+esc(p.status)+'</button>';
-      }).join(''):'<p class="muted">No one found.</p>';
-    }).catch(function(e){ modalMsg(e.message); }).then(function(){ busy(b,false); });
-  },
-  xPick:function(b){
-    $('xref').value=b.dataset.ref; $('xref').dataset.status=b.dataset.status; $('xpicked').textContent='Selected: '+b.dataset.label; pickList(null,b);
-  },
-
-  moveOut:function(b){
-    var ref=b.dataset.ref, m=findMember(ref);
-    openModal('<h2>Move '+esc(m.name)+' out to a new family</h2><p class="muted">They become head of the new family, with a new ID.</p>'
-      +'<form data-form="moveOut" data-ref="'+esc(ref)+'"><label>Zone of the new family</label><select id="mz"><option value="">Choose...</option>'+options(S.cfg.zones,'')+'</select>'
-      +'<label>Address of the new family</label><textarea id="ma"></textarea>'
-      +'<label>Aadhaar number (if not on record)</label><input id="maad" class="aadin" inputmode="numeric" maxlength="14" autocomplete="off">'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Move out</button>'+cancelBtn()+'</div></form>');
-  },
-  moveToFamily:function(b){
-    openModal('<h2>Move to another family</h2><form data-form="moveToFamily" data-ref="'+esc(b.dataset.ref)+'">'
-      +'<label>Search for the family (head name, ID or address)</label><input id="tq" autocomplete="off"><div class="actions"><button type="button" class="btn sm" data-act="tSearch">Search</button></div>'
-      +'<div id="tres"></div><input type="hidden" id="tfam"><div id="tpicked" class="muted" style="margin-top:6px"></div>'
-      +'<label>Relation in that family</label><select id="trel"><option value="Child">Child</option><option value="Spouse">Spouse</option></select>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Move</button>'+cancelBtn()+'</div></form>');
-  },
-  tSearch:function(b){
-    busy(b,true);
-    adminCall('api_families',$('tq').value,'').then(function(r){
-      $('tres').innerHTML=r.families.filter(function(f){ return !S.family || f.family_id!==S.family.family_id; }).slice(0,8).map(function(f){
-        return '<button type="button" class="pick" data-act="tPick" data-id="'+esc(f.family_id)+'" data-label="'+esc(f.family_id+' - '+f.head_name+' ('+f.zone+')')+'">'+esc(f.family_id)+' &middot; '+esc(f.head_name)+' &middot; '+esc(f.zone)+'</button>';
-      }).join('')||'<p class="muted">No family found.</p>';
-    }).catch(function(e){ modalMsg(e.message); }).then(function(){ busy(b,false); });
-  },
-  tPick:function(b){
-    $('tfam').value=b.dataset.id; $('tpicked').textContent='Selected: '+b.dataset.label; pickList(null,b);
-  },
-
-  marry:function(b){
-    var ref=b.dataset.ref, m=findMember(ref);
-    openModal('<h2>Marriage: '+esc(m.name)+'</h2>'
-      +'<p class="muted">If the spouse is already a dependant of another family, that spouse moves out to a new family and '+esc(m.name)+' joins them as Spouse. Otherwise '+esc(m.name)+' starts a new family as head and the spouse joins as Spouse.</p>'
-      +'<form data-form="marry" data-ref="'+esc(ref)+'">'
-      +'<label>Spouse: search by name</label><input id="sq" autocomplete="off"><div class="actions"><button type="button" class="btn sm" data-act="sSearch">Search</button></div>'
-      +'<div id="sres"></div><input type="hidden" id="sref"><div id="spicked" class="muted" style="margin-top:6px"></div>'
-      +'<p class="muted" style="margin-top:10px">Or enter a new spouse (leave the search empty):</p>'
-      +personFields({role:'Spouse'})
-      +'<label>Zone of the new family</label><select id="mz"><option value="">Choose...</option>'+options(S.cfg.zones,'')+'</select>'
-      +'<label>Address of the new family</label><textarea id="ma"></textarea>'
-      +'<label>Aadhaar of the new head (if not on record)</label><input id="maad" class="aadin" inputmode="numeric" maxlength="14" autocomplete="off">'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Save marriage</button>'+cancelBtn()+'</div></form>');
-  },
-  sSearch:function(b){
-    busy(b,true);
-    adminCall('api_searchPeople',$('sq').value).then(function(r){
-      $('sres').innerHTML=r.people.map(function(p){
-        return '<button type="button" class="pick" data-act="sPick" data-ref="'+esc(p.ref)+'" data-label="'+esc(p.name+' ('+p.status+')')+'" data-status="'+esc(p.status)+'">'+esc(p.name)+' &middot; '+esc(p.status)+'</button>';
-      }).join('')||'<p class="muted">No one found.</p>';
-    }).catch(function(e){ modalMsg(e.message); }).then(function(){ busy(b,false); });
-  },
-  sPick:function(b){
-    $('sref').value=b.dataset.ref; $('sref').dataset.status=b.dataset.status; $('spicked').textContent='Selected: '+b.dataset.label; pickList(null,b);
-  },
-
-  familyOut:function(){
-    openModal('<h2>Whole family moves out?</h2><p>The head and everyone in the family will be deactivated with the reason "Moved out of sangam". The family ends.</p>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn danger" data-act="confirmFamilyOut">Move family out</button>'+cancelBtn()+'</div>');
-  },
-  confirmFamilyOut:function(b){
-    busy(b,true);
-    adminCall('api_moveFamilyOut',S.family.family_id).then(function(){ closeModal(); refresh(); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(b,false); });
-  },
-  deleteFamily:function(){
-    openModal('<h2>Delete family '+esc(S.family.family_id)+'?</h2><p>The family and its people go to the Trash, where the Super Admin can restore them.</p>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn danger" data-act="confirmDeleteFamily">Delete</button>'+cancelBtn()+'</div>');
-  },
-  confirmDeleteFamily:function(b){
-    busy(b,true);
-    adminCall('api_deleteFamily',S.family.family_id).then(function(){ closeModal(); showView('fams'); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(b,false); });
-  },
-  deletePerson:function(b){
-    openModal('<h2>Delete this person?</h2><p>Use this only for a mistaken entry. The record goes to the Trash.</p>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn danger" data-act="confirmDeletePerson" data-ref="'+esc(b.dataset.ref)+'">Delete</button>'+cancelBtn()+'</div>');
-  },
-  confirmDeletePerson:function(b){
-    busy(b,true);
-    var wasInd=!!(S.ind && S.view==='ind');
-    adminCall('api_deletePerson',b.dataset.ref).then(function(){ closeModal(); if(wasInd){ showView('inds'); } else { refresh(); } })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(b,false); });
-  },
-
-  makeHead:function(b){
-    openModal('<h2>Make head of a new family</h2><p class="muted">The person needs an Aadhaar number. They get a new ID.</p>'
-      +'<form data-form="makeHead" data-ref="'+esc(b.dataset.ref)+'"><label>Zone</label><select id="hz"><option value="">Choose...</option>'+options(S.cfg.zones,'')+'</select>'
-      +'<label>Address</label><textarea id="ha"></textarea><label>Aadhaar number</label><input id="haad" class="aadin" inputmode="numeric" maxlength="14" autocomplete="off">'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Make head</button>'+cancelBtn()+'</div></form>');
-  },
-  addToFamily:function(b){
-    openModal('<h2>Add to a family</h2><form data-form="addToFamily" data-ref="'+esc(b.dataset.ref)+'">'
-      +'<label>Search for the family (head name, ID or address)</label><input id="tq" autocomplete="off"><div class="actions"><button type="button" class="btn sm" data-act="tSearch">Search</button></div>'
-      +'<div id="tres"></div><input type="hidden" id="tfam"><div id="tpicked" class="muted" style="margin-top:6px"></div>'
-      +'<label>Relation</label><select id="trel"><option value="Child">Child</option><option value="Spouse">Spouse</option></select>'
-      +'<div id="mmsg" class="msg"></div><div class="actions"><button class="btn primary" type="submit">Add</button>'+cancelBtn()+'</div></form>');
-  },
-
-  restore:function(b){ adminCall('api_restore',b.dataset.type,b.dataset.id).then(function(){ alert('Restored.'); viewTrash(); }).catch(function(e){ alert(e.message); }); },
-  purge:function(b){
-    if(!confirm('Permanently remove this from the Trash? Its Aadhaar number and ID become free. This cannot be undone.')) return;
-    adminCall('api_purge',b.dataset.type,b.dataset.id).then(function(){ alert('Purged.'); viewTrash(); }).catch(function(e){ alert(e.message); });
-  },
-
-  newAdmin:function(){
-    openModal('<h2>Add Admin</h2><form data-form="saveAdmin"><label>Name</label><input id="un"><label>Username (letters/numbers, no spaces)</label><input id="uu" autocapitalize="none">'
-      +'<label>PIN (6 to 10 digits)</label><input id="upin" type="password" inputmode="numeric" autocomplete="new-password"><div id="mmsg" class="msg"></div>'
-      +'<div class="actions"><button class="btn primary" type="submit">Add Admin</button>'+cancelBtn()+'</div></form>');
-  },
-  resetAdminPin:function(b){
-    openModal('<h2>Reset PIN for '+esc(b.dataset.n)+'</h2><form data-form="saveAdmin"><input type="hidden" id="uu" value="'+esc(b.dataset.u)+'"><input type="hidden" id="un" value="'+esc(b.dataset.n)+'">'
-      +'<label>New PIN (6 to 10 digits)</label><input id="upin" type="password" inputmode="numeric" autocomplete="new-password"><div id="mmsg" class="msg"></div>'
-      +'<div class="actions"><button class="btn primary" type="submit">Set PIN</button>'+cancelBtn()+'</div></form>');
-  },
-  removeAdmin:function(b){
-    openModal('<h2>Remove '+esc(b.dataset.n)+'?</h2><p>They are signed out and cannot log in again.</p><div id="mmsg" class="msg"></div>'
-      +'<div class="actions"><button class="btn danger" data-act="confirmRemoveAdmin" data-u="'+esc(b.dataset.u)+'">Remove Admin</button>'+cancelBtn()+'</div>');
-  },
-  confirmRemoveAdmin:function(b){
-    busy(b,true);
-    adminCall('api_removeUser',b.dataset.u).then(function(){ closeModal(); viewTeam(); }).catch(function(e){ modalMsg(e.message); }).then(function(){ busy(b,false); });
-  }
-};
-
-/* form submissions */
-var FORMS = {
-  login:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    call('api_login',$('u').value,$('p').value).then(function(r){ S.token=r.token; S.view='dash'; loadApp(); })
-      .catch(function(e){ $('msg').textContent=e.message; busy(btn,false); });
-  },
-  changePin:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_changePin',$('op').value,$('np').value).then(function(){ closeModal(); alert('PIN changed.'); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  newFamily:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_createFamily',$('zone').value,$('addr').value,gatherPerson($('headbox')))
-      .then(function(r){ S.family=r; S.view='fam'; viewFamily(); })
-      .catch(function(e){ $('msg').textContent=e.message; $('msg').className='msg err'; busy(btn,false); window.scrollTo(0,document.body.scrollHeight); });
-  },
-  newIndividual:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_createIndividual',$('zone').value,gatherPerson($('headbox')))
-      .then(function(r){ openInd(r.person.ref); })
-      .catch(function(e){ $('msg').textContent=e.message; $('msg').className='msg err'; busy(btn,false); window.scrollTo(0,document.body.scrollHeight); });
-  },
-  findFam:function(){ runFamilySearch($('fq').value,$('fz').value); },
-  addDependant:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_addDependant',S.family.family_id,f.dataset.rel,gatherPerson(f),'')
-      .then(function(r){ closeModal(); S.family=r; viewFamily(); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  addExisting:function(f){
-    var ref=$('xref').value; if(!ref){ modalMsg('Search and choose a person first.'); return; }
-    var status=$('xref').dataset.status, rel=$('xrel').value, btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    var req = status==='In a family'
-      ? adminCall('api_linkToFamily',S.family.family_id,ref,rel)
-      : adminCall('api_addDependant',S.family.family_id,rel,{},ref);
-    req.then(function(r){ closeModal(); S.family=r; viewFamily(); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  editFamily:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_updateFamily',S.family.family_id,$('ez').value,$('ea').value)
-      .then(function(r){ closeModal(); if(r.notice) alert(r.notice); S.family=r; viewFamily(); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  editPerson:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    var ref=f.dataset.ref, orig=f.dataset.mar;
-    adminCall('api_updatePerson',ref,{ name:$('en').value, gender:$('eg').value, blood:$('eb').value, aadhaar:$('ea2').value })
-      .then(function(r){
-        return ($('em').value!==orig) ? adminCall('api_setMarital',ref,$('em').value) : r;
-      })
-      .then(function(r){ closeModal(); if(r && r.notice) alert(r.notice); refresh(); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  deactivate:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    var nextRef=$('dnext')?$('dnext').value:'';
-    var nextAad=$('dnaad')?$('dnaad').value:'';
-    adminCall('api_deactivate',f.dataset.ref,$('dr').value,$('dn').value,nextRef,nextAad)
-      .then(function(r){
-        closeModal();
-        if(r && r.status==='Ended'){ alert('The family has ended, and its members are deactivated.'); }
-        if(S.family && r && r.family_id){ S.family=r; viewFamily(); } else { refresh(); }
-      })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  moveOut:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_moveOutToNewFamily',S.family.family_id,f.dataset.ref,$('mz').value,$('ma').value,$('maad').value)
-      .then(function(r){ closeModal(); S.family=r; viewFamily(); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  moveToFamily:function(f){
-    var tgt=$('tfam').value; if(!tgt){ modalMsg('Search and choose a family first.'); return; }
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_linkToFamily',tgt,f.dataset.ref,$('trel').value)
-      .then(function(r){ closeModal(); S.family=r; S.view='fam'; viewFamily(); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  addToFamily:function(f){
-    var tgt=$('tfam').value; if(!tgt){ modalMsg('Search and choose a family first.'); return; }
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_linkToFamily',tgt,f.dataset.ref,$('trel').value)
-      .then(function(r){ closeModal(); openFamily(r.family_id); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  makeHead:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_headFromIndividual',f.dataset.ref,$('hz').value,$('ha').value,$('haad').value)
-      .then(function(r){ closeModal(); openFamily(r.family_id); })
-      .catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  },
-  marry:function(f){
-    var ref=f.dataset.ref;
-    var sref=$('sref').value, sstatus=$('sref').dataset.status;
-    var zone=$('mz').value, addr=$('ma').value, aad=$('maad').value;
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    var fail=function(e){ modalMsg(e.message); };
-    var finish=function(r){ closeModal(); if(r && r.family_id){ openFamily(r.family_id); } else { refresh(); } };
-    var famId=S.family.family_id;
-
-    if(sref && sstatus==='In a family'){
-      adminCall('api_listPeople').then(function(list){
-        var sp=list.filter(function(p){ return p.ref===sref; })[0];
-        if(!sp||!sp.family_id) throw new Error('Could not find the spouse\'s family.');
-        return adminCall('api_moveOutToNewFamily',sp.family_id,sref,zone,addr,aad).then(function(newFam){
-          return adminCall('api_linkToFamily',newFam.family_id,ref,'Spouse');
-        });
-      }).then(finish).catch(fail).then(function(){ busy(btn,false); });
-      return;
-    }
-    adminCall('api_moveOutToNewFamily',famId,ref,zone,addr,aad).then(function(newFam){
-      if(sref){ return adminCall('api_addDependant',newFam.family_id,'Spouse',{},sref); }
-      var p=gatherPerson(f);
-      if(!p.name){ throw new Error('Choose a spouse from the search, or enter a new spouse.'); }
-      return adminCall('api_addDependant',newFam.family_id,'Spouse',p,'');
-    }).then(finish).catch(fail).then(function(){ busy(btn,false); });
-  },
-  saveAdmin:function(f){
-    var btn=f.querySelector('button[type=submit]'); busy(btn,true);
-    adminCall('api_saveUser',{ username:$('uu').value, name:$('un').value, pin:$('upin').value })
-      .then(function(){ closeModal(); viewTeam(); }).catch(function(e){ modalMsg(e.message); }).then(function(){ busy(btn,false); });
-  }
-};
-
-document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-act]'); if(!b) return;
-  var h=ACT[b.dataset.act]; if(h){ e.preventDefault(); h(b,e); }
 });
-document.addEventListener('submit',function(e){
-  var f=e.target.closest('form[data-form]'); if(!f) return;
-  e.preventDefault(); var h=FORMS[f.dataset.form]; if(h) h(f);
-});
-document.addEventListener('input',function(e){
-  var t=e.target;
-  if(t.classList && t.classList.contains('aadin')) t.value=groupAadhaar(t.value);
-  if(t.id==='pq') renderPeople();
-  if(t.id==='iq') renderIndList();
-});
-document.addEventListener('change',function(e){ if(e.target.id==='pz') renderPeople(); });
-document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !$('modal').hidden) closeModal(); });
 
-if (MODE==='admin') renderLogin(); else renderMember();
+function openFamily(entry){
+  setStatus('Loading your family...');
+  $('family').innerHTML = '';
+  jsonp({ api: 'family', id: entry.f }).then(function(f){
+    setStatus('');
+    renderFamily(f, entry);
+    $('family').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }).catch(function(e){ setStatus(e.message, true); });
+}
+
+function renderFamily(f, tapped){
+  var h = f.head || {};
+  var headActive = h.status === 'Active';
+  var rows = (f.members || []).map(function(m){
+    var me = m.name === tapped.n && m.label === tapped.r;
+    var on = m.status === 'Active';
+    return '<div class="row' + (me?' me':'') + (on?'':' off') + '"><div class="av">' + esc((m.name||'?').charAt(0).toUpperCase()) + '</div>'
+      + '<div class="info"><div class="n">' + esc(m.name) + (me?' <span class="chip me">You</span>':'') + '</div>'
+      + '<div class="s">' + esc(m.label) + ' &middot; ' + esc(m.marital_status) + '</div></div>'
+      + '<span class="chip ' + (on?'ok':'off') + '">' + (on?'Active':'Inactive') + '</span></div>';
+  }).join('') || '<p class="hint">No other members listed.</p>';
+  var headMe = h.name === tapped.n && tapped.r === 'Head';
+  $('family').innerHTML = '<article class="card idcard">'
+    + '<div class="eyebrow">Membership ID</div>'
+    + '<div class="bigid">' + esc(h.member_id || 'No ID') + '</div>'
+    + '<div><span class="zone">' + esc(f.zone) + '</span> <span class="chip ' + (headActive?'ok':'off') + '">' + (headActive?'Active':'Inactive') + '</span></div>'
+    + '<div class="addr">' + esc(f.address) + '</div>'
+    + (headActive ? '' : '<p class="hint" style="color:#b3261e">This membership is inactive. Please contact the sangam office.</p>')
+    + '<div class="grp">Head</div>'
+    + '<div class="row' + (headMe?' me':'') + '"><div class="av">' + esc((h.name||'?').charAt(0).toUpperCase()) + '</div><div class="info"><div class="n">' + esc(h.name) + (headMe?' <span class="chip me">You</span>':'') + '</div><div class="s">Head of family</div></div></div>'
+    + '<div class="grp">Family</div>' + rows
+    + '</article><button class="btn" onclick="window.print()">Print this page</button>';
+}
 </script>
 </body>
 </html>
