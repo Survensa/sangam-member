@@ -82,7 +82,7 @@ input:disabled{background:#f2f3f7;color:var(--muted)}
  * SET THIS: the web app URL from Apps Script (Deploy > Web app).
  * Use the link WITHOUT ?page=admin.
  * ---------------------------------------------------------------- */
-var API_URL = 'https://script.google.com/macros/s/AKfycbw4v3GYn18enyT0AHvWe0w8CfsepGk2N73GLuy8DHUeyzPJz085V-Een2fQQ-4OCJ9TXA/exec';
+var API_URL = 'PASTE_APPS_SCRIPT_WEB_APP_URL_HERE';
 var CACHE_HOURS = 6;
 var MAX_RESULTS = 20;
 var ZONE_KEY = 'sangam_names_';
@@ -114,7 +114,8 @@ function jsonp(params){
   });
 }
 
-/* Names for one zone. Kept in this browser for 6 hours, so reopening the page does not call the server. */
+/* Names for one zone. Order: this browser's copy (6 hours), then the file saved in this repository
+   (refreshed every 6 hours by GitHub Actions), then the live server as a fallback. */
 function loadNames(zone){
   var key = ZONE_KEY + zone;
   var cached = null;
@@ -122,10 +123,20 @@ function loadNames(zone){
   if (cached && (Date.now() - cached.t) < CACHE_HOURS * 3600 * 1000) {
     return Promise.resolve({ data: cached.data, fresh: false });
   }
-  return jsonp({ api: 'index', zone: zone }).then(function(data){
+  function keep(data){
     try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), data: data })); } catch(e) {}
     return { data: data, fresh: true };
-  });
+  }
+  function fromServer(){
+    return jsonp({ api: 'index', zone: zone }).then(keep);
+  }
+  var req;
+  try { req = fetch('names/' + encodeURIComponent(zone) + '.json', { cache: 'no-cache' }); }
+  catch(e) { return fromServer(); }
+  return req.then(function(r){
+    if (!r.ok) throw new Error('not saved yet');
+    return r.json();
+  }).then(keep).catch(fromServer);
 }
 
 $('zone').addEventListener('change', function(){
