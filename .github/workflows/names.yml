@@ -1,0 +1,53 @@
+name: Refresh member names
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repository
+        uses: actions/checkout@v4
+
+      - name: Fetch names from Apps Script
+        env:
+          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
+        run: |
+          set -e
+          if [ -z "$APPS_SCRIPT_URL" ]; then
+            echo "Secret APPS_SCRIPT_URL is missing." >&2
+            exit 1
+          fi
+          mkdir -p names
+          for ZONE in Virudhunagar Rajapalayam; do
+            curl -sSfL "${APPS_SCRIPT_URL}?api=index&zone=${ZONE}&callback=cb" -o "raw-${ZONE}.js"
+            node -e '
+              const fs = require("fs");
+              const zone = process.argv[1];
+              const text = fs.readFileSync("raw-" + zone + ".js", "utf8");
+              const reply = JSON.parse(text.replace(/^cb\(/, "").replace(/\);\s*$/, ""));
+              if (!reply.ok) { throw new Error("Server said: " + reply.error); }
+              const out = { zone: reply.data.zone, generated: reply.data.generated, entries: reply.data.entries };
+              fs.writeFileSync("names/" + zone + ".json", JSON.stringify(out));
+              console.log(zone + ": " + out.entries.length + " names");
+            ' "$ZONE"
+            rm -f "raw-${ZONE}.js"
+          done
+
+      - name: Save the files to the repository
+        run: |
+          git config user.name "sangam-names-bot"
+          git config user.email "sangam-names-bot@users.noreply.github.com"
+          git add names
+          if git diff --cached --quiet; then
+            echo "No change in names."
+          else
+            git commit -m "Refresh member names $(date -u +%Y-%m-%d_%H:%M)"
+            git push
+          fi
