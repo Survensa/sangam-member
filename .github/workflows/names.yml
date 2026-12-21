@@ -1,8 +1,8 @@
-name: Refresh member names
+name: Refresh member families
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */3 * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ jobs:
       - name: Get the repository
         uses: actions/checkout@v4
 
-      - name: Fetch names from Apps Script
+      - name: Fetch families from Apps Script
         env:
           APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
         run: |
@@ -24,18 +24,17 @@ jobs:
             echo "Secret APPS_SCRIPT_URL is missing." >&2
             exit 1
           fi
-          mkdir -p names
+          mkdir -p families
           for ZONE in Virudhunagar Rajapalayam; do
-            curl -sSfL "${APPS_SCRIPT_URL}?api=index&zone=${ZONE}&callback=cb" -o "raw-${ZONE}.js"
+            curl -sSfL "${APPS_SCRIPT_URL}?api=families&zone=${ZONE}&callback=cb" -o "raw-${ZONE}.js"
             node -e '
               const fs = require("fs");
               const zone = process.argv[1];
               const text = fs.readFileSync("raw-" + zone + ".js", "utf8");
               const reply = JSON.parse(text.replace(/^cb\(/, "").replace(/\);\s*$/, ""));
               if (!reply.ok) { throw new Error("Server said: " + reply.error); }
-              const out = { zone: reply.data.zone, generated: reply.data.generated, entries: reply.data.entries };
-              fs.writeFileSync("names/" + zone + ".json", JSON.stringify(out));
-              console.log(zone + ": " + out.entries.length + " names");
+              fs.writeFileSync("families/" + zone + ".json", JSON.stringify(reply.data));
+              console.log(zone + ": " + reply.data.families.length + " families");
             ' "$ZONE"
             rm -f "raw-${ZONE}.js"
           done
@@ -44,10 +43,10 @@ jobs:
         run: |
           git config user.name "sangam-names-bot"
           git config user.email "sangam-names-bot@users.noreply.github.com"
-          git add names
+          git add families
           if git diff --cached --quiet; then
-            echo "No change in names."
+            echo "No change in families."
           else
-            git commit -m "Refresh member names $(date -u +%Y-%m-%d_%H:%M)"
+            git commit -m "Refresh member families $(date -u +%Y-%m-%d_%H:%M)"
             git push
           fi
