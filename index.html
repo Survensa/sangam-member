@@ -34,6 +34,7 @@ input:disabled{background:#f2f3f7;color:var(--muted)}
 .chip.ok{background:#dcf2e6;color:var(--ok)}
 .chip.off{background:#f3dede;color:var(--bad)}
 .chip.me{background:var(--gold);color:var(--ink)}
+.notice{color:#b3261e;font-weight:600}
 .zone{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;font-size:.8rem;padding:2px 10px;border-radius:999px}
 .idcard{background:linear-gradient(180deg,#fff,#fffdf5);border:1px solid rgba(240,180,41,.6)}
 .eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:#8a6d1c;font-weight:600}
@@ -54,55 +55,6 @@ input:disabled{background:#f2f3f7;color:var(--muted)}
 @media print{header,.band,.search-card,.btn,.foot,.status{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;border:1px solid #000;animation:none}.bigid{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700}.zone,.chip,.addr,.av{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:no-preference){.card{animation:rise .45s ease both}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
-/* ===== RICH SAMPLE (visual only; same behaviour and data) ===== */
-:root{--gold2:#e7a91c;--navy:#1c2541;--navy2:#2d3b6b;--maroon:#861a22;--cream:#fffaf0}
-body{background:radial-gradient(900px 420px at 50% -120px,#f9e6b8 0%,rgba(249,230,184,0) 70%),linear-gradient(180deg,#f6f7fb,#eef1f8);min-height:100vh}
-header{padding:34px 18px 30px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 52%,var(--maroon) 120%);box-shadow:0 10px 30px rgba(28,37,65,.25)}
-header:before{background:
-  radial-gradient(circle at 12% 30%,rgba(240,180,41,.28) 0 2px,transparent 3px),
-  radial-gradient(circle at 88% 70%,rgba(240,180,41,.28) 0 2px,transparent 3px),
-  repeating-linear-gradient(90deg,rgba(240,180,41,.14) 0 14px,transparent 14px 28px)}
-header h1{font-size:1.25rem;text-shadow:0 2px 10px rgba(0,0,0,.25)}
-header p{display:inline-block;background:rgba(240,180,41,.16);border:1px solid rgba(240,180,41,.45);padding:3px 12px;border-radius:999px}
-.band{height:10px}
-.card{border-radius:22px;padding:22px;box-shadow:0 2px 4px rgba(20,30,60,.05),0 18px 40px rgba(20,30,60,.12)}
-.card:before{height:5px}
-select,input{border-radius:14px;border-color:#d7dcea;transition:border-color .15s,box-shadow .15s}
-select:focus,input:focus{box-shadow:0 0 0 4px rgba(240,180,41,.25)}
-.result{border-radius:16px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s;box-shadow:0 1px 2px rgba(20,30,60,.04)}
-.result:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,30,60,.12);border-color:var(--gold2)}
-.result .nm{font-size:1.05rem}
-.chip{padding:3px 11px;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase}
-.chip.head{background:linear-gradient(135deg,var(--navy),var(--navy2));box-shadow:0 2px 6px rgba(28,37,65,.3)}
-.chip.rel{background:linear-gradient(135deg,#eef1fb,#dfe6f7);color:var(--navy)}
-.idcard{border-radius:24px;border:1px solid rgba(231,169,28,.55);background:linear-gradient(165deg,#ffffff 0%,#fffdf6 55%,#fff7e6 100%);position:relative;overflow:hidden}
-.idcard:after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(134,26,34,.12),rgba(134,26,34,0) 70%);pointer-events:none}
-.eyebrow{letter-spacing:.14em;font-size:.7rem}
-.bigid{font-size:clamp(1.8rem,7vw,2.6rem);letter-spacing:.02em;filter:drop-shadow(0 2px 2px rgba(134,26,34,.12))}
-.zone{background:linear-gradient(135deg,var(--gold2),#f7c948);box-shadow:0 3px 8px rgba(231,169,28,.35)}
-.addr{border-radius:16px;background:linear-gradient(90deg,#fff1cc,#fffaf0 70%);border-left:5px solid var(--gold2);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
-.grp{display:flex;align-items:center;gap:10px;margin:18px 0 6px;color:var(--maroon);font-weight:700}
-.grp:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(231,169,28,.6),rgba(231,169,28,0))}
-.idcard .row{position:relative;margin:6px 0 6px 26px;padding:12px 12px;background:#fff;border:1px solid #f0e6cc;box-shadow:0 2px 6px rgba(20,30,60,.05)}
-.idcard .row:before{content:"";position:absolute;left:-16px;top:50%;width:16px;height:2px;background:var(--gold2)}
-.idcard .row:after{content:"";position:absolute;left:-16px;top:-8px;bottom:50%;width:2px;background:var(--gold2)}
-.idcard .grp+.row:after{display:none}
-.idcard .grp+.row:before{left:-16px}
-.av{width:44px;height:44px;background:linear-gradient(135deg,var(--navy),#4a5a8f);box-shadow:0 4px 10px rgba(28,37,65,.25);font-size:1.05rem}
-.row.off .av{background:linear-gradient(135deg,#9aa3b8,#c3c9d6)}
-.row .n{font-size:1.02rem}
-.row .s{font-size:.84rem}
-.row.off{opacity:.7}
-.btn{border-radius:14px;background:#fff;box-shadow:0 2px 6px rgba(20,30,60,.06);font-weight:700;letter-spacing:.02em}
-.btn:hover{background:linear-gradient(135deg,#fff,#fff6dd);border-color:var(--maroon);color:var(--maroon)}
-.status{color:var(--navy)}
-.status.err{background:#fdecec;border-radius:12px;padding:8px 12px;display:inline-block;margin:6px auto}
-.foot{margin-top:26px;font-size:.8rem;letter-spacing:.02em}
-@media (min-width:700px){main{padding-top:22px}.card{padding:26px}}
-@media (prefers-reduced-motion:no-preference){.card,.idcard{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}.card:nth-child(2){animation-delay:.08s}}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media print{.idcard:after{display:none}.bigid{color:#000!important;-webkit-text-fill-color:#000!important;background:none!important}.idcard .row:before,.idcard .row:after{display:none}}
 </style>
 </head>
 <body>
@@ -214,23 +166,26 @@ function openFamily(entry){
 function renderFamily(f, tapped){
   var h = f.head || {};
   var headActive = h.status === 'Active';
+  var aadLine = function(last4){ return last4 ? 'Aadhaar XXXX XXXX ' + esc(last4) : '<span class="notice">Aadhaar not updated</span>'; };
   var rows = (f.members || []).map(function(m){
     var on = m.status === 'Active';
     return '<div class="row' + (on?'':' off') + '"><div class="av">' + esc((m.name||'?').charAt(0).toUpperCase()) + '</div>'
       + '<div class="info"><div class="n">' + esc(m.name) + '</div>'
-      + '<div class="s">' + esc(m.label) + ' &middot; ' + esc(m.marital_status) + (m.last4 ? ' &middot; Aadhaar XXXX XXXX ' + esc(m.last4) : '') + '</div></div>'
+      + '<div class="s">' + esc(m.label) + ' &middot; ' + esc(m.marital_status) + '</div>'
+      + '<div class="s">' + aadLine(m.last4) + '</div></div>'
       + '<span class="chip ' + (on?'ok':'off') + '">' + (on?'Active':'Inactive') + '</span></div>';
-  }).join('') || '<p class="hint">No other members listed.</p>';
+  }).join('') || '<p class="hint">No family members listed.</p>';
   $('family').innerHTML = '<article class="card idcard">'
     + '<div class="eyebrow">Membership ID</div>'
     + '<div class="bigid">' + esc(h.member_id || 'No ID') + '</div>'
-    + (h.last4 ? '<div class="hint" style="margin-top:0">Aadhaar XXXX XXXX ' + esc(h.last4) + '</div>' : '')
+    + '<div class="mname">' + esc(h.name) + '</div>'
+    + '<div class="s">Father / Spouse: ' + (h.father_spouse_name ? esc(h.father_spouse_name) : '<span class="notice">Not updated</span>') + '</div>'
+    + '<div class="s">Mobile: ' + (h.mobile_masked ? esc(h.mobile_masked) : '<span class="notice">Not updated</span>') + '</div>'
+    + '<div class="s">' + aadLine(h.last4) + '</div>'
     + '<div><span class="zone">' + esc(state.zone) + '</span> <span class="chip ' + (headActive?'ok':'off') + '">' + (headActive?'Active':'Inactive') + '</span></div>'
     + '<div class="addr">' + esc(f.address) + '</div>'
     + (headActive ? '' : '<p class="hint" style="color:#b3261e">This membership is inactive. Please contact the sangam office.</p>')
-    + '<div class="grp">Head</div>'
-    + '<div class="row"><div class="av">' + esc((h.name||'?').charAt(0).toUpperCase()) + '</div><div class="info"><div class="n">' + esc(h.name) + '</div><div class="s">Head of family</div></div></div>'
-    + '<div class="grp">Family</div>' + rows
+    + '<div class="grp">Family members</div>' + rows
     + '</article><button class="btn" onclick="window.print()">Print this page</button>';
 }
 </script>
