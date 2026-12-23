@@ -55,6 +55,22 @@ input:disabled{background:#f2f3f7;color:var(--muted)}
 @media print{header,.band,.search-card,.btn,.foot,.status{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;border:1px solid #000;animation:none}.bigid{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700}.zone,.chip,.addr,.av{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (prefers-reduced-motion:no-preference){.card{animation:rise .45s ease both}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.search-card{position:sticky!important;top:8px;z-index:5;box-shadow:0 6px 18px rgba(20,30,60,.12)}
+.result{min-height:64px;padding:14px 16px}
+.row{min-height:64px}
+.fgroup{margin-top:14px}
+.fhead{font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 4px 2px}
+.fhead span{color:var(--ink);font-weight:700;margin-left:6px;background:#fff6dd;border-radius:999px;padding:1px 8px}
+.nu{display:inline-block;background:#eef0f5;color:var(--muted);font-size:.78rem;font-weight:600;padding:1px 8px;border-radius:999px}
+.backtop{background:none;border:0;color:var(--ink);font:inherit;font-weight:700;padding:6px 2px;margin:0 0 6px;cursor:pointer}
+.credit{font-size:11px;color:#9aa3b8;text-align:center;margin:10px 0 0}
+#footUpd{font-size:.8rem;margin:14px 0 0}
+@media print{
+  .backtop,.search-card,.status,#footUpd,.foot,.credit,.btn{display:none!important}
+  .idcard{max-width:170mm;margin:0 auto;box-shadow:none;border:1px solid #000}
+  .row{break-inside:avoid}
+  .grp{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -75,7 +91,7 @@ input:disabled{background:#f2f3f7;color:var(--muted)}
     <div id="results"></div>
   </section>
   <section id="family"></section>
-  <p class="foot">Aadhaar numbers are never shown. The list of names refreshes about every 6 hours.</p>
+  <p class="foot" id="footUpd"></p><p class="foot">Aadhaar numbers are never shown. The list of names refreshes about every 6 hours.</p><p class="credit">Created by Suraj Seenivasan</p>
 </main>
 
 <script>
@@ -131,6 +147,7 @@ $('zone').addEventListener('change', function(){
   loadFamilies(zone).then(function(data){
     var idx = buildIndex(data);
     state.entries = idx.entries; state.byId = idx.byId; state.generated = data.generated || '';
+    $('footUpd').textContent = 'Names and families updated: ' + state.generated;
     $('name').disabled = false; $('name').focus();
     $('hint').textContent = 'Type at least 2 letters of your name, then tap your name.';
     setStatus(state.entries.length ? 'Updated: ' + state.generated : 'No names found for this zone yet.');
@@ -145,15 +162,27 @@ $('name').addEventListener('input', function(){
   var shown = all.slice(0, MAX_RESULTS);
   if (!shown.length) { $('results').innerHTML = '<p class="hint">No name matches. Check the spelling, or ask the office.</p>'; return; }
   var note = all.length > MAX_RESULTS ? '<p class="hint">Showing ' + MAX_RESULTS + ' of ' + all.length + '. Type more letters to narrow it down.</p>' : '';
-  $('results').innerHTML = note + shown.map(function(e, i){
-    var under = e.r === 'Head' ? 'Head of family' : (e.r + ' of ' + e.hn);
-    return '<button class="result" data-i="' + i + '"><div class="nm">' + esc(e.n) + '<span class="chip ' + (e.r==='Head'?'head':'rel') + '">' + esc(e.r) + '</span></div>'
-      + '<div class="sub">' + esc(under) + ' &middot; ' + esc(state.zone) + '</div></button>';
+  var groups = {}, order = [];
+  shown.forEach(function(e, i){
+    if (!groups[e.f]) { groups[e.f] = []; order.push(e.f); }
+    groups[e.f].push({ e: e, i: i });
+  });
+  $('results').innerHTML = note + order.map(function(fid){
+    var g = groups[fid];
+    return '<div class="fgroup"><div class="fhead">Family of ' + esc(g[0].e.hn) + ' <span>' + esc(state.zone) + '</span></div>'
+      + g.map(function(x){
+          var e = x.e, under = e.r === 'Head' ? 'Head of family' : (e.r + ' of ' + e.hn);
+          return '<button class="result" data-i="' + x.i + '"><div class="nm">' + esc(e.n) + '<span class="chip ' + (e.r==='Head'?'head':'rel') + '">' + esc(e.r) + '</span></div>'
+            + '<div class="sub">' + esc(under) + '</div></button>';
+        }).join('')
+      + '</div>';
   }).join('');
   $('results').querySelectorAll('.result').forEach(function(btn){
     btn.addEventListener('click', function(){ openFamily(shown[Number(this.getAttribute('data-i'))]); });
   });
 });
+
+function backToSearch(){ window.scrollTo({ top: 0, behavior: 'smooth' }); $('name').focus(); }
 
 function openFamily(entry){
   var f = state.byId[entry.f];
@@ -166,7 +195,7 @@ function openFamily(entry){
 function renderFamily(f, tapped){
   var h = f.head || {};
   var headActive = h.status === 'Active';
-  var aadLine = function(last4){ return last4 ? 'Aadhaar XXXX XXXX ' + esc(last4) : '<span class="notice">Aadhaar not updated</span>'; };
+  var aadLine = function(last4){ return last4 ? 'Aadhaar XXXX XXXX ' + esc(last4) : '<span class="nu">Aadhaar not updated</span>'; };
   var rows = (f.members || []).map(function(m){
     var on = m.status === 'Active';
     return '<div class="row' + (on?'':' off') + '"><div class="av">' + esc((m.name||'?').charAt(0).toUpperCase()) + '</div>'
@@ -175,12 +204,13 @@ function renderFamily(f, tapped){
       + '<div class="s">' + aadLine(m.last4) + '</div></div>'
       + '<span class="chip ' + (on?'ok':'off') + '">' + (on?'Active':'Inactive') + '</span></div>';
   }).join('') || '<p class="hint">No family members listed.</p>';
-  $('family').innerHTML = '<article class="card idcard">'
+  $('family').innerHTML = '<button class="backtop" onclick="backToSearch()">&larr; Back to search</button>'
+    + '<article class="card idcard">'
     + '<div class="eyebrow">Membership ID</div>'
     + '<div class="bigid">' + esc(h.member_id || 'No ID') + '</div>'
     + '<div class="mname">' + esc(h.name) + '</div>'
-    + '<div class="s">Father / Spouse: ' + (h.father_spouse_name ? esc(h.father_spouse_name) : '<span class="notice">Not updated</span>') + '</div>'
-    + '<div class="s">Mobile: ' + (h.mobile_masked ? esc(h.mobile_masked) : '<span class="notice">Not updated</span>') + '</div>'
+    + '<div class="s">Father / Spouse: ' + (h.father_spouse_name ? esc(h.father_spouse_name) : '<span class="nu">Not updated</span>') + '</div>'
+    + '<div class="s">Mobile: ' + (h.mobile_masked ? esc(h.mobile_masked) : '<span class="nu">Not updated</span>') + '</div>'
     + '<div class="s">' + aadLine(h.last4) + '</div>'
     + '<div><span class="zone">' + esc(state.zone) + '</span> <span class="chip ' + (headActive?'ok':'off') + '">' + (headActive?'Active':'Inactive') + '</span></div>'
     + '<div class="addr">' + esc(f.address) + '</div>'
